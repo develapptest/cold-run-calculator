@@ -835,7 +835,15 @@ var CONFIG = {
   newsletter: {
     /* Beehiiv: Settings → Subscribe forms → copy the POST URL, e.g.
        "https://embeds.beehiiv.com/XXXXXXXX-.../subscribe" */
-    endpoint: ""
+    endpoint: "",
+    /* Live Beehiiv publication (Cold Run AI, handle "coldrunai").
+       Used when no POST endpoint is configured: the sign-up button opens
+       this page instead of silently doing nothing. */
+    page: "https://coldrunai.beehiiv.com/subscribe",
+    /* Subscribe form (Cold Run AI - Calculator Signup), for the iframe embed
+       once the form is published:
+       https://subscribe-forms.beehiiv.com/1ffbb020-9fa1-4020-91d7-4f25e76ad169 */
+    formId: "1ffbb020-9fa1-4020-91d7-4f25e76ad169"
   },
   ads: { showPlaceholders: true }
 };
@@ -1514,6 +1522,12 @@ function init() {
       }
       var endpoint = (CONFIG.newsletter.endpoint || "").trim();
       if (!endpoint) {
+        var page = (CONFIG.newsletter.page || "").trim();
+        if (page) {
+          status.textContent = "Opening the Cold Run AI sign-up page in a new tab — your address is still yours to enter there.";
+          window.open(page, "_blank", "noopener");
+          return;
+        }
         status.textContent = "Almost there: the newsletter endpoint is not connected yet. (Site owner: set CONFIG.newsletter.endpoint in index.html.)";
         return;
       }
