@@ -255,6 +255,34 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink-2);font-size:12px;padding:8px 12px}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 
+/* ---------- watch on YouTube ---------- */
+.watch-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.watch-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.btn-watch{
+  display:inline-flex;align-items:center;gap:9px;max-width:100%;
+  padding:10px 15px 10px 11px;border-radius:12px;
+  font-size:13.5px;font-weight:700;line-height:1.25;letter-spacing:.01em;text-align:left;
+  color:var(--ink);text-decoration:none;
+  border:1px solid rgba(95,216,230,.42);
+  background:linear-gradient(180deg,rgba(95,216,230,.17),rgba(13,34,49,.92));
+  box-shadow:inset 0 1px 0 rgba(191,238,245,.08),0 14px 30px -22px rgba(0,0,0,.95);
+  transition:transform .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease;
+}
+.btn-watch:hover{text-decoration:none;color:var(--ink);border-color:var(--cyan);background:linear-gradient(180deg,rgba(95,216,230,.28),rgba(13,34,49,.96));transform:translateY(-1px);box-shadow:0 0 0 3px rgba(95,216,230,.15),0 14px 30px -20px rgba(0,0,0,.95)}
+.btn-watch:active{transform:translateY(0)}
+.btn-watch:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn-watch .play{
+  flex:0 0 30px;width:30px;height:22px;border-radius:6px;
+  display:inline-grid;place-items:center;
+  background:#f0334a;color:#fff;font-size:10px;line-height:1;
+  box-shadow:0 6px 16px -8px rgba(240,51,74,.9);
+}
+.btn-watch-sm{padding:8px 12px 8px 9px;font-size:12.5px;border-radius:10px}
+.btn-watch-sm .play{flex-basis:26px;width:26px;height:19px;font-size:9px}
+.ep-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px 10px 16px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(11,26,37,.55)}
+.ep-bar .ep-txt{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.ep-bar .ep-txt b{color:var(--ice);font-weight:700}
+
 /* ---------- results ---------- */
 .results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .results-head h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
@@ -390,13 +418,18 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
   .card-pad{padding:15px}
   .head-right .pill{display:none}
   .foot-links{gap:12px;font-size:11.5px}
+  .watch-row{gap:8px}
+  .watch-row .watch-label{flex:1 1 100%;margin:0}
+  .watch-row .btn-watch{flex:1 1 100%}
+  .ep-bar{padding:10px 12px}
+  .ep-bar .ep-txt,.ep-bar .btn-watch{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
 @media print{
   body{background:#fff;color:#000}
-  .site-head,.tabs,.cta-block,.ad-slot,.newsletter,footer{display:none!important}
+  .site-head,.tabs,.cta-block,.ad-slot,.newsletter,.watch-row,.ep-bar,footer{display:none!important}
 }
 </style>
 </head>
@@ -424,6 +457,12 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
     <br><br><strong>Tab 03 · Voice &amp; TTS</strong> prices the voice bill from Ep. 02: Gradium Phonon at <strong>$0/min</strong>, ElevenLabs v4 at <strong>8¢/min</strong>, and OpenAI TTS — which shuts down on <strong>6 January 2027</strong>.
     <br><br>All rates were read from the vendor's own pricing page or release notes on <strong>18 December 2026</strong>. Each rate links to its source.</p>
 
+    <div class="watch-row" aria-label="Watch the full tests on YouTube">
+      <span class="watch-label">Watch the full tests</span>
+      <a class="btn-watch" href="https://youtu.be/2oRb-m5huvE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.01: Kling vs Runway Full Test</a>
+      <a class="btn-watch" href="https://youtu.be/1RpA4i0-nCQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.02: 5 TTS APIs Billing Test</a>
+    </div>
+
     <div class="stats" role="list">
       <div class="stat" role="listitem"><span class="k">Kling 4.5 · 480p draft</span><span class="v">$0.014<small> /s</small></span></div>
       <div class="stat" role="listitem"><span class="k">Kling 4.5 · 1080p</span><span class="v">$0.072<small> /s</small></span></div>
@@ -442,6 +481,10 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
 
   <!-- ===================== TAB 1 ===================== -->
   <section class="wrap panel" id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" tabindex="0">
+    <div class="ep-bar">
+      <span class="ep-txt"><b>Based on Ep. 01.</b> Kling vs Runway full test — retries and 480p draft passes included.</span>
+      <a class="btn-watch btn-watch-sm" href="https://youtu.be/2oRb-m5huvE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.01: Kling vs Runway Full Test</a>
+    </div>
     <div class="grid" id="calc">
 
       <div class="card card-pad">
@@ -595,6 +638,10 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
 
   <!-- ===================== TAB 2 ===================== -->
   <section class="wrap panel" id="panel-rpm" role="tabpanel" aria-labelledby="tab-rpm" tabindex="0" hidden>
+    <div class="ep-bar">
+      <span class="ep-txt"><b>Based on Ep. 01.</b> Same production volumes, now priced against your RPM.</span>
+      <a class="btn-watch btn-watch-sm" href="https://youtu.be/2oRb-m5huvE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.01: Kling vs Runway Full Test</a>
+    </div>
     <div class="grid">
 
       <div class="card card-pad">
@@ -668,6 +715,10 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
 
   <!-- ===================== TAB 3 ===================== -->
   <section class="wrap panel" id="panel-tts" role="tabpanel" aria-labelledby="tab-tts" tabindex="0" hidden>
+    <div class="ep-bar">
+      <span class="ep-txt"><b>From Ep. 02.</b> Five TTS APIs billed on the same script.</span>
+      <a class="btn-watch btn-watch-sm" href="https://youtu.be/1RpA4i0-nCQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.02: 5 TTS APIs Billing Test</a>
+    </div>
     <div class="grid">
 
       <div class="card card-pad">
