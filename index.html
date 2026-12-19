@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AI Video Cost Calculator — Kling 4.5 vs Runway vs Reseller API | Cold Run AI</title>
-<meta name="description" content="Work out what AI video actually costs. Kling 4.5, Runway Gen-4.5 and reseller API rates with retries, 480p drafts and monthly volume — plus a channel break-even and RPM estimator. Every rate read from the vendor's own page on 18 Dec 2026.">
+<title>AI Video &amp; Voice Cost Calculator — Kling vs Runway, Phonon vs ElevenLabs | Cold Run AI</title>
+<meta name="description" content="Work out what AI video and AI voice actually cost. Kling 4.5, Runway Gen-4.5 and reseller API rates with retries and 480p drafts, plus Gradium Phonon, ElevenLabs v4 and OpenAI TTS per-minute rates — in USD or KRW. Every rate read from the vendor's own page on 18 Dec 2026.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08131c">
 <meta name="robots" content="index,follow">
@@ -13,15 +13,15 @@
 <!-- OpenGraph / social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cold Run AI">
-<meta property="og:title" content="AI Video Cost Calculator — Kling 4.5 vs Runway">
-<meta property="og:description" content="30 seconds on Kling 4.5 costs $2.16. On Runway Gen-4.5, $3.60 — and you still need a voice. Price your own monthly output, retries included.">
+<meta property="og:title" content="AI Video &amp; Voice Cost Calculator — Kling vs Runway, Phonon vs ElevenLabs">
+<meta property="og:description" content="30 seconds on Kling 4.5 costs $2.16. On Runway Gen-4.5, $3.60 — and you still need a voice. Price video and voice per month, retries included.">
 <meta property="og:url" content="https://develapptest.github.io/cold-run-calculator/">
 <meta property="og:image" content="https://develapptest.github.io/cold-run-calculator/og-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Video Cost Calculator — Kling 4.5 vs Runway">
-<meta name="twitter:description" content="Price a month of AI video with retries, 480p drafts and reseller markups included. Rates checked 18 Dec 2026.">
+<meta name="twitter:title" content="AI Video &amp; Voice Cost Calculator — Kling vs Runway, Phonon vs ElevenLabs">
+<meta name="twitter:description" content="Price a month of AI video and AI voice — Phonon $0/min, ElevenLabs 4–8¢/min, OpenAI TTS ending 6 Jan 2027. Rates checked 18 Dec 2026.">
 <meta name="twitter:image" content="https://develapptest.github.io/cold-run-calculator/og-calculator.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308131c'/%3E%3Cpath d='M9 21V11l9 10V11' stroke='%235fd8e6' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -32,12 +32,12 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "Cold Run AI — Video & Stack Cost Calculator",
+      "name": "Cold Run AI — AI Video & Voice Cost Calculator",
       "url": "https://develapptest.github.io/cold-run-calculator/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript",
-      "description": "Calculates the real cost of AI video production across Kling 4.5, Runway Gen-4.5 and reseller APIs, including retries, 480p draft passes and monthly volume. Includes a channel break-even and RPM estimator.",
+      "description": "Calculates the real cost of AI video production across Kling 4.5, Runway Gen-4.5 and reseller APIs, including retries, 480p draft passes and monthly volume, plus per-minute AI voice rates for Gradium Phonon, ElevenLabs v4 and OpenAI TTS. Includes a channel break-even and RPM estimator.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@type": "Organization", "name": "Cold Run AI", "url": "https://develapptest.github.io/cold-run-calculator/" }
     },
@@ -90,6 +90,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sora 2 Pro was retired: the API shut down on 24 September 2026 and there is no replacement model on that endpoint. Its last published rates were $0.30 to $0.70 per second for clips of up to 20 seconds, which is why it is not part of the comparison."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does AI voice-over cost per minute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At rates read on 18 December 2026: Gradium Phonon 4.5M and 13M run on your own hardware at $0 per minute — 11.5 MB and 22.1 MB models, 12 ms to first audio on a Raspberry Pi 5. ElevenLabs v4 is $0.08 per 1,000 characters (8 cents per minute) and v4 Turbo / Flash is 4 cents per minute. OpenAI tts-1 is 1.5 cents per minute, tts-1-hd 3 cents and gpt-4o-mini-tts about 1.4 cents, but all three shut down on 6 January 2027; the replacement gpt-realtime-2.1-mini is about 2.4 cents per minute, about 60% more than tts-1. The comparison assumes 1 minute of speech = 1,000 characters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Gradium Phonon commercially for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not the small sizes. Phonon 4.5M, 6.8M, 13M and 40m are licensed CC BY-NC 4.0 — non-commercial only, with an MIT/Apache-2.0 runtime; commercial use needs a separate licence from Gradium sales. Phonon 31m is 64 MB and Apache 2.0, so it can be used commercially with no separate licence, and it still costs $0 per minute on your own hardware."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which OpenAI speech models stop working in January 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI's tts-1, tts-1-hd and gpt-4o-mini-tts were listed for shutdown on 6 January 2027 (notice 1 October 2026). The replacement path is gpt-realtime-2.1-mini at $20 per 1M audio output tokens — about 2.4 cents per minute at 1,200 tokens per minute, up from tts-1's 1.5 cents."
           }
         }
       ]
@@ -254,6 +278,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .mcard .rate{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.4}
 .mcard .rate a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line)}
 .badge{position:absolute;top:12px;right:12px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#04161d;background:var(--cyan);border-radius:5px;padding:3px 6px}
+.badge.warn{background:var(--amber);color:#1c1300}
+.badge.ok{background:var(--green);color:#04161d}
+.badge.wide + h3{padding-right:112px}
+.voice-bars .bar-row{grid-template-columns:150px minmax(0,1fr) 84px}
+.mcard .rate .lic{display:block;margin-top:4px;color:var(--ink-2)}
+.mcard .rate .lic.warn{color:var(--amber);font-weight:600}
 
 .bars{margin-top:16px;display:grid;gap:9px}
 .bar-row{display:grid;grid-template-columns:104px minmax(0,1fr) 84px;align-items:center;gap:10px;font-size:11.5px}
@@ -268,6 +298,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .verdict b{color:var(--ice)}
 .verdict .lines{display:grid;gap:4px}
 .verdict .delta{color:var(--green);font-weight:750;font-variant-numeric:tabular-nums}
+.verdict .delta.up{color:var(--amber)}
 
 .note{border-left:2px solid var(--amber);padding:2px 0 2px 12px;margin-top:16px;font-size:12px;color:var(--ink-2);line-height:1.55}
 .note b{color:var(--amber);font-weight:700;letter-spacing:.02em}
@@ -352,6 +383,10 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
   .mcards{grid-template-columns:1fr}
   .tiles{grid-template-columns:1fr}
   .bar-row{grid-template-columns:78px minmax(0,1fr) 74px;font-size:11px}
+  .voice-bars .bar-row{grid-template-columns:100px minmax(0,1fr) 70px}
+  .tabs{gap:2px}
+  .tab{padding:11px 9px;font-size:12.5px;gap:6px}
+  .tab-long{display:none}
   .card-pad{padding:15px}
   .head-right .pill{display:none}
   .foot-links{gap:12px;font-size:11.5px}
@@ -383,9 +418,10 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
 
 <main id="top">
   <div class="wrap hero">
-    <div class="eyebrow">Free tool · Ep. 01 companion</div>
-    <h1>What AI video actually costs</h1>
+    <div class="eyebrow">Free tool · Ep. 01 + Ep. 02 companion</div>
+    <h1>What AI video and voice actually cost</h1>
     <p class="lede">Every AI video review quotes the demo. Almost none quote the bill. This calculator prices a month of finished video across <strong>Kling 4.5</strong>, <strong>Runway Gen-4.5</strong> and a <strong>reseller API</strong> — with retries, 480p draft passes and reseller markups included, because take one never lands.
+    <br><br><strong>Tab 03 · Voice &amp; TTS</strong> prices the voice bill from Ep. 02: Gradium Phonon at <strong>$0/min</strong>, ElevenLabs v4 at <strong>8¢/min</strong>, and OpenAI TTS — which shuts down on <strong>6 January 2027</strong>.
     <br><br>All rates were read from the vendor's own pricing page or release notes on <strong>18 December 2026</strong>. Each rate links to its source.</p>
 
     <div class="stats" role="list">
@@ -399,7 +435,8 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Calculators">
       <button class="tab" id="tab-cost" role="tab" aria-selected="true" aria-controls="panel-cost" tabindex="0"><span class="num">01</span>AI video cost</button>
-      <button class="tab" id="tab-rpm" role="tab" aria-selected="false" aria-controls="panel-rpm" tabindex="-1"><span class="num">02</span>Break-even &amp; RPM</button>
+      <button class="tab" id="tab-rpm" role="tab" aria-selected="false" aria-controls="panel-rpm" tabindex="-1"><span class="num">02</span>Break-even<span class="tab-long"> &amp; RPM</span></button>
+      <button class="tab" id="tab-tts" role="tab" aria-selected="false" aria-controls="panel-tts" tabindex="-1"><span class="num">03</span>Voice &amp; TTS</button>
     </div>
   </div>
 
@@ -628,6 +665,119 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       <p class="nl-status" id="nlStatus2" role="status" aria-live="polite"></p>
     </div>
   </section>
+
+  <!-- ===================== TAB 3 ===================== -->
+  <section class="wrap panel" id="panel-tts" role="tabpanel" aria-labelledby="tab-tts" tabindex="0" hidden>
+    <div class="grid">
+
+      <div class="card card-pad">
+        <div class="card-head"><h2>Your voice workload</h2><span class="hint">live</span></div>
+
+        <div class="field">
+          <label for="minutes"><span>Voice minutes per month</span><span class="val"><output id="minutesOut">60</output> min</span></label>
+          <input type="range" id="minutes" min="5" max="3000" step="5" value="60" aria-describedby="minutesHelp">
+          <div class="range-ends"><span>5 min · one short</span><span>3,000 min · 100 min a day</span></div>
+          <span class="sub" id="minutesHelp">Finished speech across the month, retries excluded. One minute of speech is priced as 1,000 characters — ElevenLabs' own equivalence, and the one that makes the three rate cards comparable.</span>
+        </div>
+
+        <div class="note" style="margin-top:0">
+          <b>Conversion.</b> Gradium meters a minute closer to 750 characters, so on their meter every cloud figure below drops about 25% per audio minute — the ranking does not change. KRW uses the exchange rate from tab 01: <span id="ttsFxNote">₩1,342.5/USD</span>.
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="results-head">
+          <h2>Monthly voice bill</h2>
+          <div class="seg" role="group" aria-label="Display currency">
+            <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+            <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+          </div>
+        </div>
+
+        <div class="mcards" id="voiceCards"></div>
+
+        <div class="bars voice-bars" id="voiceBars" aria-hidden="true"></div>
+
+        <div class="verdict" id="voiceVerdict" role="status" aria-live="polite"></div>
+
+        <div class="note" id="licenceNote">
+          <b>The licence eats the saving.</b> Phonon 4.5M, 6.8M, 13M and 40m are <code>CC BY-NC 4.0</code> — non-commercial only (runtime MIT/Apache-2.0). Commercial use of those sizes needs a separate licence from Gradium; <b>Phonon 31m</b> (64 MB, Apache 2.0) can be used commercially with no separate licence, also at $0/min on your own hardware.
+        </div>
+
+        <div class="note" id="sunsetNote">
+          <b>OpenAI TTS shuts down 6 Jan 2027.</b> tts-1, tts-1-hd and gpt-4o-mini-tts were listed for retirement (notice 1 Oct 2026). The replacement path is <b>gpt-realtime-2.1-mini</b> at $20 per 1M audio output tokens — about 2.4¢/minute, roughly <b>+60%</b> on tts-1's 1.5¢.
+        </div>
+
+        <div class="note" id="latencyNote">
+          <b>Latency, one test (first-audio p50, 17 Dec 2026).</b> Phonon 12 ms (Raspberry Pi 5, 1 core) · ElevenLabs Flash v2.5 254 ms · OpenAI gpt-4o-mini-tts 416 ms. ElevenLabs' own Flash claim is ~100 ms server-side with the network excluded; OpenAI publishes no figure. Other runs: Flash v2.5 226 ms p50 (Coval), v4 Turbo 185 ms, gpt-4o-mini-tts 518 ms (Speko, Jul 2026).
+        </div>
+
+        <div class="ad-slot" id="ad-tts" data-ad="tts">
+          <span class="h">Ad slot</span><span class="d">responsive banner</span>
+        </div>
+
+        <div class="cta-block" id="voice-links">
+          <h3>Use the voices priced above</h3>
+          <p class="small">Links point to the vendor's own page unless an affiliate link is configured.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://gradium.ai/phonon" target="_blank" rel="noopener">Try Gradium Phonon →</a>
+            <a class="btn" data-aff="elevenlabs" href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">Try ElevenLabs →</a>
+            <a class="btn" href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API pricing →</a>
+          </div>
+          <p class="disclosure"><b>Affiliate disclosure:</b> some of these links may be affiliate links. If you subscribe through one, Cold Run AI earns a commission at no extra cost to you, and it never changes a number on this page. Gradium's small Phonon models are non-commercial without a licence — check the licence line on each card.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Questions this tab answers</h2>
+      <p class="sub">Short answers, same sources as the calculator. Rates checked 18 December 2026.</p>
+
+      <details class="faq" open>
+        <summary>How much does AI voice-over cost per minute?</summary>
+        <div class="a">At rates read on 18 December 2026: <b>Gradium Phonon 4.5M and 13M run on your own hardware at $0/min</b> — 11.5 MB and 22.1 MB models, 12 ms to first audio on a Raspberry Pi 5. <b>ElevenLabs v4 is $0.08 per 1,000 characters (8¢/min)</b> and v4 Turbo / Flash is 4¢/min. <b>OpenAI tts-1 is 1.5¢/min</b>, tts-1-hd 3¢ and gpt-4o-mini-tts about 1.4¢ — but all three shut down on 6 January 2027; the replacement gpt-realtime-2.1-mini is about 2.4¢/min, roughly 60% more than tts-1. The comparison assumes 1 minute of speech = 1,000 characters.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Can I use Gradium Phonon commercially for free?</summary>
+        <div class="a">Not the small sizes. Phonon 4.5M, 6.8M, 13M and 40m are licensed <b>CC BY-NC 4.0</b> — non-commercial only, with an MIT/Apache-2.0 runtime; commercial use needs a separate licence from Gradium sales. <b>Phonon 31m</b> is 64 MB and Apache 2.0, so it can be used commercially with no separate licence, and it still costs $0/min on your own hardware.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Which speech models stop working in January 2027?</summary>
+        <div class="a">OpenAI's <b>tts-1, tts-1-hd and gpt-4o-mini-tts</b> were listed for shutdown on <b>6 January 2027</b> (notice 1 October 2026). The replacement path is gpt-realtime-2.1-mini at $20 per 1M audio output tokens — about 2.4¢ per minute at 1,200 tokens a minute, up from tts-1's 1.5¢.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Why is one minute treated as 1,000 characters?</summary>
+        <div class="a">It is ElevenLabs' own equivalence and keeps the three rate cards comparable. Gradium meters one audio minute closer to 750 characters, so on their meter every cloud figure drops about 25% per audio minute — the ranking does not change. The calculator does not mix the two conversions.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What does the $0/min Phonon price leave out?</summary>
+        <div class="a">The hardware, and the licence for commercial work — it is the marginal cost of generation on a machine you already own. Phonon 4.5M is an 11.5 MB model that runs offline on a Raspberry Pi 5 at 1 core, 9.6× real time and 12 ms to first audio. For commercial work use Phonon 31m (64 MB, Apache 2.0) or buy a licence for the smaller sizes. Gradium's cloud API is sold separately (1 credit per character; S plan $33/month for 1M credits).</div>
+      </details>
+    </div>
+
+    <div class="section">
+      <h2>Sources — Voice &amp; TTS</h2>
+      <p class="sub">Read directly from the vendor on 18 December 2026. No aggregator, no screenshot of a tweet.</p>
+      <ul class="src-list">
+        <li><span class="lab">Gradium Phonon</span><a href="https://gradium.ai/phonon" target="_blank" rel="noopener">gradium.ai/phonon</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">Phonon 5× smaller</span><a href="https://gradium.ai/blog/phonon-gets-smaller-dec-2026" target="_blank" rel="noopener">gradium.ai/blog/phonon-gets-smaller-dec-2026</a><span class="date">15 Dec 2026</span></li>
+        <li><span class="lab">Gradium pricing</span><a href="https://gradium.ai/pricing" target="_blank" rel="noopener">gradium.ai/pricing</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">Gradium on-device licences</span><a href="https://docs.gradium.ai/guides/on-device-overview" target="_blank" rel="noopener">docs.gradium.ai/guides/on-device-overview</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">ElevenLabs API pricing</span><a href="https://elevenlabs.io/pricing/api" target="_blank" rel="noopener">elevenlabs.io/pricing/api</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">ElevenLabs latency</span><a href="https://elevenlabs.io/docs/eleven-api/concepts/latency" target="_blank" rel="noopener">elevenlabs.io/docs/eleven-api/concepts/latency</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">ElevenLabs commercial licence</span><a href="https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform" target="_blank" rel="noopener">elevenlabs.io · help center</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">OpenAI pricing</span><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">developers.openai.com/api/docs/pricing</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">OpenAI deprecations</span><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">developers.openai.com/api/docs/deprecations</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">OpenAI gpt-realtime-2.1-mini</span><a href="https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini" target="_blank" rel="noopener">developers.openai.com · model page</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">fineguide.ai Voice AI index</span><span>first-audio p50, 17 Dec 2026 · 12 / 254 / 416 ms</span><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">Coval TTFA benchmark</span><span>30 days to 17 Dec 2026 · Flash v2.5 226 ms p50 · v4 Turbo 185 ms</span><span class="date">17 Dec 2026</span></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -645,7 +795,7 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       <br><br>
       <b>Limits.</b> These are list prices for generation only. They exclude music licensing, stock footage, human voice talent, editing and storage, and they ignore the renders you abandon halfway. Prices are vendor-controlled and change without notice — the links above are the authority, this page is a convenience. Not financial advice; a calculator cannot tell you whether a channel will work.
     </p>
-    <div class="sig">Cold Run AI · Video &amp; Stack Cost Calculator · v1.0 · data 2026-12-18</div>
+    <div class="sig">Cold Run AI · AI Video &amp; Voice Cost Calculator · v1.1 · data 2026-12-18</div>
   </div>
 </footer>
 
@@ -744,7 +894,113 @@ var PRICING_DATA = {
   /* Retired, kept for honesty in the footer and the FAQ. Not priced. */
   retired: [
     { name: "Sora 2 Pro", rates: "0.30–0.70 /s", shut: "2026-09-24", source: "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" }
-  ]
+  ],
+  /* -------------------------------------------------------------------
+     VOICE & TTS (Ep. 02) — USD per minute of finished speech.
+     1 minute = 1,000 characters (ElevenLabs' equivalence).
+     Read from each vendor's own page on `checked`. 18 Dec 2026.
+     ------------------------------------------------------------------- */
+  voice: {
+    lastChecked: "2026-12-18",
+    models: [
+      {
+        id: "phonon-4.5m",
+        name: "Phonon 4.5M",
+        vendor: "Gradium · on-device",
+        perMin: 0,
+        spec: "11.5 MB · 4.5M params · 9 voices · English · 12 ms TTFA on Pi 5 (1 core)",
+        licence: "Licence: CC BY-NC 4.0 — commercial use needs a Gradium licence",
+        warn: true,
+        source: { label: "gradium.ai/phonon", url: "https://gradium.ai/phonon" },
+        source2: { label: "on-device licences", url: "https://docs.gradium.ai/guides/on-device-overview" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "phonon-13m",
+        name: "Phonon 13M",
+        vendor: "Gradium · on-device",
+        perMin: 0,
+        spec: "22.1 MB · Elo 1563 · 1.83% WER on hard sentences",
+        licence: "Licence: CC BY-NC 4.0 — commercial use needs a Gradium licence",
+        warn: true,
+        source: { label: "gradium.ai/phonon", url: "https://gradium.ai/phonon" },
+        source2: { label: "Phonon 5× smaller", url: "https://gradium.ai/blog/phonon-gets-smaller-dec-2026" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "elevenlabs-v4",
+        name: "ElevenLabs v4",
+        vendor: "ElevenLabs · cloud",
+        perMin: 0.08,
+        spec: "$0.08 / 1,000 chars · priced at ~$0.08 per minute",
+        licence: "Free plan is non-commercial with attribution; paid plans include a commercial licence",
+        source: { label: "elevenlabs.io/pricing/api", url: "https://elevenlabs.io/pricing/api" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "elevenlabs-v4-turbo-flash",
+        name: "ElevenLabs v4 Turbo / Flash",
+        vendor: "ElevenLabs · cloud",
+        perMin: 0.04,
+        spec: "$0.04 / 1,000 chars · ~100 ms server-side (vendor, Flash) · 254 ms TTFA in one test (Flash v2.5)",
+        licence: "Free plan is non-commercial with attribution; paid plans include a commercial licence",
+        source: { label: "elevenlabs.io/pricing/api", url: "https://elevenlabs.io/pricing/api" },
+        source2: { label: "latency", url: "https://elevenlabs.io/docs/eleven-api/concepts/latency" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "openai-gpt-4o-mini-tts",
+        name: "OpenAI gpt-4o-mini-tts",
+        vendor: "OpenAI · cloud",
+        perMin: 0.0144,
+        spec: "$12 / 1M audio output tokens + $0.60 / 1M text in ≈ $0.0144/min · 416 ms TTFA (one test)",
+        badge: "ends 6 Jan 2027",
+        badgeClass: "warn wide",
+        warn: true,
+        source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" },
+        source2: { label: "deprecations", url: "https://developers.openai.com/api/docs/deprecations" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "openai-tts-1",
+        name: "OpenAI tts-1",
+        vendor: "OpenAI · cloud",
+        perMin: 0.015,
+        spec: "$15 / 1M chars",
+        badge: "ends 6 Jan 2027",
+        badgeClass: "warn wide",
+        warn: true,
+        source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" },
+        source2: { label: "deprecations", url: "https://developers.openai.com/api/docs/deprecations" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "openai-tts-1-hd",
+        name: "OpenAI tts-1-hd",
+        vendor: "OpenAI · cloud",
+        perMin: 0.03,
+        spec: "$30 / 1M chars",
+        badge: "ends 6 Jan 2027",
+        badgeClass: "warn wide",
+        warn: true,
+        source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" },
+        source2: { label: "deprecations", url: "https://developers.openai.com/api/docs/deprecations" },
+        checked: "2026-12-18"
+      },
+      {
+        id: "openai-gpt-realtime-2.1-mini",
+        name: "OpenAI gpt-realtime-2.1-mini",
+        vendor: "OpenAI · cloud · replacement",
+        perMin: 0.024,
+        spec: "$20 / 1M audio output tokens ≈ $0.024/min (1,200 tokens/min)",
+        badge: "replacement",
+        badgeClass: "ok wide",
+        source: { label: "developers.openai.com · model page", url: "https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini" },
+        source2: { label: "pricing", url: "https://developers.openai.com/api/docs/pricing" },
+        checked: "2026-12-18"
+      }
+    ]
+  }
 };
 
 /* ============================ state ============================ */
@@ -757,7 +1013,8 @@ var STATE = {
   draftFirst: true,
   toolCost: 60,
   views: 20000,
-  rpm: 4
+  rpm: 4,
+  minutes: 60
 };
 
 /* ========================== formatting ========================= */
@@ -856,6 +1113,17 @@ function adRevenue(views, rpm) {
   return (Number(views) || 0) / 1000 * (Number(rpm) || 0);
 }
 
+/* Voice bill — USD per month for `minutes` of finished speech. */
+function computeVoice(minutes) {
+  var mins = Math.max(0, Number(minutes) || 0);
+  var out = [];
+  for (var i = 0; i < PRICING_DATA.voice.models.length; i++) {
+    var m = PRICING_DATA.voice.models[i];
+    out.push({ id: m.id, perMin: m.perMin, monthly: m.perMin * mins });
+  }
+  return out;
+}
+
 /* ============================ render ========================== */
 var el = {};
 function byId(id) { return document.getElementById(id); }
@@ -872,6 +1140,7 @@ function setCurrency(cur) {
   }
   renderCost();
   renderBreakEven();
+  renderVoice();
 }
 
 function renderCost() {
@@ -999,6 +1268,91 @@ function renderBreakEven() {
   el.toolCostKrw.textContent = "≈ ₩" + thousands(STATE.toolCost * STATE.fx, 0);
 }
 
+function renderVoice() {
+  if (!el.voiceCards) { return; }
+  var models = PRICING_DATA.voice.models;
+  var rows = computeVoice(STATE.minutes);
+  var max = 0, cheapest = rows[0];
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].monthly > max) { max = rows[i].monthly; }
+    if (rows[i].monthly < cheapest.monthly) { cheapest = rows[i]; }
+  }
+
+  /* cards */
+  var html = "";
+  for (var k = 0; k < rows.length; k++) {
+    var r = rows[k];
+    var m = models[k];
+    var best = (r.id === cheapest.id && rows.length > 1);
+    var badge = "";
+    if (best) {
+      badge = '<span class="badge">cheapest</span>';
+    } else if (m.badge) {
+      badge = '<span class="badge ' + (m.badgeClass || "warn") + '">' + m.badge + "</span>";
+    }
+    html +=
+      '<div class="mcard' + (best ? " is-best" : "") + '">' +
+        badge +
+        "<h3>" + m.name + "</h3>" +
+        '<div class="vend">' + m.vendor + "</div>" +
+        '<div class="big">' + money(r.monthly) + "<span>/mo</span></div>" +
+        "<dl>" +
+          "<div><dt>Per minute</dt><dd>" + moneyUnit(m.perMin) + "</dd></div>" +
+          "<div><dt>At 1,000 min</dt><dd>" + money(m.perMin * 1000) + "</dd></div>" +
+          "<div><dt>Monthly minutes</dt><dd>" + count(STATE.minutes) + " min</dd></div>" +
+        "</dl>" +
+        '<div class="rate">' + m.spec +
+          (m.licence ? '<span class="lic' + (m.warn ? " warn" : "") + '">' + m.licence + "</span>" : "") +
+          "<br><a href=\"" + m.source.url + "\" target=\"_blank\" rel=\"noopener\">" + m.source.label + "</a>" +
+          (m.source2 ? " · <a href=\"" + m.source2.url + "\" target=\"_blank\" rel=\"noopener\">" + m.source2.label + "</a>" : "") +
+          " · Last checked " + m.checked +
+        "</div>" +
+      "</div>";
+  }
+  el.voiceCards.innerHTML = html;
+
+  /* bars — same rank colours as tab 01: cheapest cyan, priciest amber */
+  var sorted = rows.slice().sort(function (a, b) { return a.monthly - b.monthly; });
+  var rankOf = {};
+  for (var q = 0; q < sorted.length; q++) { rankOf[sorted[q].id] = q; }
+  var bars = "";
+  for (var b = 0; b < rows.length; b++) {
+    var rr = rows[b];
+    var pct = max > 0 ? Math.max(2, (rr.monthly / max) * 100) : 0;
+    var cls = rankOf[rr.id] === 0 ? "" : (rankOf[rr.id] === rows.length - 1 ? "bad" : "alt");
+    bars +=
+      '<div class="bar-row">' +
+        '<span class="bar-name">' + models[b].name + "</span>" +
+        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<span class="bar-val">' + money(rr.monthly) + "</span>" +
+      "</div>";
+  }
+  el.voiceBars.innerHTML = bars;
+
+  /* verdict */
+  var idxC = rows.indexOf(cheapest);
+  var v4 = null, tts1 = null, rt = null;
+  for (var j = 0; j < rows.length; j++) {
+    if (rows[j].id === "elevenlabs-v4") { v4 = rows[j]; }
+    if (rows[j].id === "openai-tts-1") { tts1 = rows[j]; }
+    if (rows[j].id === "openai-gpt-realtime-2.1-mini") { rt = rows[j]; }
+  }
+  var lines = [];
+  lines.push("Cheapest for this workload: <b>" + models[idxC].name + "</b> at <b>" + money(cheapest.monthly) + "/month</b> for " + count(STATE.minutes) + " minutes — $0 of marginal cost on your own hardware. Commercial use of Phonon 4.5M/13M needs a Gradium licence; <b>Phonon 31m</b> (64 MB, Apache 2.0) is the free commercial route.");
+  if (v4 && v4.monthly > 0 && cheapest.monthly < v4.monthly) {
+    var save = v4.monthly - cheapest.monthly;
+    var pctS = (save / v4.monthly) * 100;
+    lines.push("Against ElevenLabs v4 (" + money(v4.monthly) + "/mo): <span class=\"delta\">" + money(save) + " saved per month (−" + trimNum(pctS, 1) + "%)</span>.");
+  }
+  if (tts1 && rt && tts1.monthly > 0) {
+    var inc = ((rt.monthly - tts1.monthly) / tts1.monthly) * 100;
+    lines.push("OpenAI tts-1 (" + money(tts1.monthly) + "/mo) shuts down <b>6 Jan 2027</b>; the replacement gpt-realtime-2.1-mini is " + money(rt.monthly) + "/mo — <span class=\"delta up\">+" + trimNum(inc, 0) + "%</span>.");
+  }
+  el.voiceVerdict.innerHTML = '<div class="lines">' + lines.map(function (l) { return "<div>" + l + "</div>"; }).join("") + "</div>";
+
+  el.ttsFxNote.textContent = "₩" + thousands(STATE.fx, 1) + "/USD";
+}
+
 /* ============================ wiring ========================= */
 function bindRange(id, key, out, fmt) {
   var input = byId(id);
@@ -1027,6 +1381,10 @@ function init() {
   el.toolCostKrw = byId("toolCostKrw");
   el.fxOut = byId("fxOut");
   el.copyStatus = byId("copyStatus");
+  el.voiceCards = byId("voiceCards");
+  el.voiceBars = byId("voiceBars");
+  el.voiceVerdict = byId("voiceVerdict");
+  el.ttsFxNote = byId("ttsFxNote");
 
   /* tab 1 inputs */
   bindRange("seconds", "seconds", "secondsOut");
@@ -1050,6 +1408,7 @@ function init() {
       el.fxOut.textContent = thousands(v, 1);
       renderCost();
       renderBreakEven();
+      renderVoice();
     }
   });
 
@@ -1068,7 +1427,14 @@ function init() {
     renderBreakEven();
   });
 
-  /* currency toggles (both tabs) */
+  /* tab 3 inputs */
+  byId("minutes").addEventListener("input", function () {
+    STATE.minutes = Number(this.value);
+    byId("minutesOut").textContent = count(STATE.minutes);
+    renderVoice();
+  });
+
+  /* currency toggles (all tabs) */
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-cur],[data-cur2]") : null;
     if (!t) { return; }
@@ -1083,7 +1449,8 @@ function init() {
     byId("draft").checked = true; STATE.draftFirst = true;
     byId("fx").value = PRICING_DATA.fx.krwPerUsd; STATE.fx = PRICING_DATA.fx.krwPerUsd;
     el.fxOut.textContent = thousands(PRICING_DATA.fx.krwPerUsd, 1);
-    renderCost(); renderBreakEven();
+    byId("minutes").value = 60; STATE.minutes = 60; byId("minutesOut").textContent = "60";
+    renderCost(); renderBreakEven(); renderVoice();
     el.copyStatus.textContent = "Reset to defaults.";
   });
 
@@ -1167,8 +1534,9 @@ function init() {
   wireNews("nlForm2", "nlStatus2");
 
   /* tabs */
-  var tabs = [byId("tab-cost"), byId("tab-rpm")];
-  var panels = [byId("panel-cost"), byId("panel-rpm")];
+  var tabs = [byId("tab-cost"), byId("tab-rpm"), byId("tab-tts")];
+  var panels = [byId("panel-cost"), byId("panel-rpm"), byId("panel-tts")];
+  var tabHashes = ["", "#rpm", "#voice"];
   function selectTab(idx) {
     for (var i = 0; i < tabs.length; i++) {
       var on = (i === idx);
@@ -1176,8 +1544,8 @@ function init() {
       tabs[i].tabIndex = on ? 0 : -1;
       panels[i].hidden = !on;
     }
-    if (location.hash !== "#rpm" && idx === 1) { history.replaceState(null, "", "#rpm"); }
-    if (idx === 0 && location.hash === "#rpm") { history.replaceState(null, "", location.pathname + location.search); }
+    if (idx > 0 && location.hash !== tabHashes[idx]) { history.replaceState(null, "", tabHashes[idx]); }
+    if (idx === 0 && (location.hash === "#rpm" || location.hash === "#voice")) { history.replaceState(null, "", location.pathname + location.search); }
   }
   for (var t = 0; t < tabs.length; t++) {
     (function (idx) {
@@ -1193,6 +1561,7 @@ function init() {
     })(t);
   }
   if (location.hash === "#rpm") { selectTab(1); }
+  else if (location.hash === "#voice") { selectTab(2); }
 
   /* freshness banner: amber warning once the data is 30+ days old */
   try {
@@ -1203,6 +1572,7 @@ function init() {
 
   renderCost();
   renderBreakEven();
+  renderVoice();
 }
 
 if (document.readyState === "loading") {
@@ -1221,6 +1591,7 @@ window.ColdRunCalc = {
   computeAll: computeAll,
   breakEven: breakEven,
   adRevenue: adRevenue,
+  computeVoice: computeVoice,
   money: money,
   moneyUnit: moneyUnit
 };
