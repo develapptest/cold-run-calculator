@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Video Cost Calculator — Kling 4.5 vs Runway vs Reseller API | Cold Run AI</title>
+<meta name="description" content="Work out what AI video actually costs. Kling 4.5, Runway Gen-4.5 and reseller API rates with retries, 480p drafts and monthly volume — plus a channel break-even and RPM estimator. Every rate read from the vendor's own page on 18 Dec 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08131c">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Cold Run AI">
+<link rel="canonical" href="https://develapptest.github.io/cold-run-calculator/">
+
+<!-- OpenGraph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Run AI">
+<meta property="og:title" content="AI Video Cost Calculator — Kling 4.5 vs Runway">
+<meta property="og:description" content="30 seconds on Kling 4.5 costs $2.16. On Runway Gen-4.5, $3.60 — and you still need a voice. Price your own monthly output, retries included.">
+<meta property="og:url" content="https://develapptest.github.io/cold-run-calculator/">
+<meta property="og:image" content="https://develapptest.github.io/cold-run-calculator/og-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Video Cost Calculator — Kling 4.5 vs Runway">
+<meta name="twitter:description" content="Price a month of AI video with retries, 480p drafts and reseller markups included. Rates checked 18 Dec 2026.">
+<meta name="twitter:image" content="https://develapptest.github.io/cold-run-calculator/og-calculator.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308131c'/%3E%3Cpath d='M9 21V11l9 10V11' stroke='%235fd8e6' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cold Run AI — Video & Stack Cost Calculator",
+      "url": "https://develapptest.github.io/cold-run-calculator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculates the real cost of AI video production across Kling 4.5, Runway Gen-4.5 and reseller APIs, including retries, 480p draft passes and monthly volume. Includes a channel break-even and RPM estimator.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Cold Run AI", "url": "https://develapptest.github.io/cold-run-calculator/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a 30-second AI video cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At published launch rates checked on 18 December 2026: Kling 4.5 costs $2.16 for 30 seconds at 1080p ($0.072 per second). Runway Gen-4.5 costs $3.60 ($0.12 per second) for 720p with no audio, so a voice track is an extra purchase. Kling 4.5 through a reseller API costs $7.38 ($0.246 per second)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the 480p draft on Kling free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The draft is billed at $0.014 per second, and converting it to 1080p bills the full 1080p rate of $0.072 per second — the draft fee is not deducted. Drafts have to be converted within 14 days. It is a paid rehearsal, not a discount, but it is still cheaper than rendering three blind 1080p takes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the same model more expensive through a reseller API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kling 4.5 is listed on the Runway API price list at 24.6 credits per second, which works out to roughly $0.246 per second at 1080p — about 3.4 times Kling's own $0.072 per second. You are paying for consolidated billing and one API key, not for a faster or better model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many views does a channel need to break even on its tool costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide monthly tool spend by the revenue per view. At a $4 RPM that is $4 per 1,000 views, so $60 of monthly subscriptions needs 15,000 views a month — about 500 views a day. Use the second tab of this calculator with your own RPM; RPM varies by niche, audience country and season."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these prices still current?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every rate on this page was read from the vendor's own pricing page or release notes on 18 December 2026, and each is linked. Kling's figures were advertised as launch pricing through 21 December 2026 (UTC-8), so they may rise. Re-check the source link before you spend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happened to Sora?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sora 2 Pro was retired: the API shut down on 24 September 2026 and there is no replacement model on that endpoint. Its last published rates were $0.30 to $0.70 per second for clips of up to 20 seconds, which is why it is not part of the comparison."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#08131c;
+  --bg-2:#0b1a25;
+  --panel:#0e2130;
+  --panel-2:#122a3b;
+  --line:#1c3a4d;
+  --line-soft:#16303f;
+  --ink:#e8f3f8;
+  --ink-2:#b6cddb;
+  --muted:#7e9bad;
+  --cyan:#5fd8e6;
+  --cyan-dim:#2f9fb0;
+  --ice:#bfeef5;
+  --amber:#f2b544;
+  --green:#6ee7a0;
+  --radius:14px;
+  --shadow:0 18px 40px -24px rgba(0,0,0,.9);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(95,216,230,.13), transparent 62%),
+    radial-gradient(700px 420px at 96% 4%, rgba(95,216,230,.07), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--cyan);color:#03131a;padding:8px 14px;border-radius:8px;font-weight:700}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(8,19,28,.82);border-bottom:1px solid var(--line-soft)}
+.head-inner{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--ink);text-transform:uppercase}
+.brand:hover{text-decoration:none;color:var(--cyan)}
+.brand svg{display:block}
+.brand small{display:block;font-size:9.5px;letter-spacing:.22em;color:var(--muted);font-weight:600}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);background:rgba(95,216,230,.05);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill b{color:var(--cyan);font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 26px}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;max-width:20ch}
+.hero p.lede{color:var(--ink-2);font-size:clamp(15px,1.7vw,17.5px);max-width:62ch;margin-top:16px}
+.hero p.lede strong{color:var(--ice);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.stat{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.stat .v{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .v small{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;margin:30px 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  font:inherit;font-size:14px;font-weight:650;letter-spacing:.01em;
+  padding:12px 16px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;border-radius:8px 8px 0 0;
+}
+.tab:hover{color:var(--ink-2);background:rgba(95,216,230,.05)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cyan);background:rgba(95,216,230,.07)}
+.tab .num{font-family:var(--mono);font-size:11px;color:var(--cyan);opacity:.9}
+.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+
+/* ---------- layout ---------- */
+.panel{padding:26px 0 8px}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(18,42,59,.55),rgba(11,26,37,.9));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:18px 18px 20px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-head h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.card-head .hint{font-size:11.5px;color:var(--muted)}
+
+/* ---------- form ---------- */
+.field{margin-bottom:17px}
+.field:last-child{margin-bottom:0}
+.field label,.field .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:7px}
+.field .val{font-family:var(--mono);font-size:13px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.field .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:4px}
+input[type="number"],input[type="email"]{
+  width:100%;background:#071520;border:1px solid var(--line);color:var(--ink);
+  border-radius:9px;padding:10px 12px;font:inherit;font-size:15px;font-variant-numeric:tabular-nums;
+}
+input[type="number"]:focus,input[type="email"]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,216,230,.16)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--cyan-dim),rgba(95,216,230,.18))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ice);border:3px solid #0b1a25;box-shadow:0 0 0 1px var(--cyan),0 3px 8px rgba(0,0,0,.5);margin-top:-8px}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--cyan-dim),rgba(95,216,230,.18))}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ice);border:3px solid #0b1a25;box-shadow:0 0 0 1px var(--cyan)}
+.range-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+
+.switch{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(7,21,32,.6);cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{flex:0 0 38px;width:38px;height:22px;border-radius:99px;background:#16303f;border:1px solid var(--line);position:relative;transition:background .16s ease,border-color .16s ease;margin-top:1px}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#7e9bad;transition:transform .16s ease,background .16s ease}
+.switch input:checked + .track{background:rgba(95,216,230,.22);border-color:var(--cyan-dim)}
+.switch input:checked + .track::after{transform:translateX(16px);background:var(--cyan)}
+.switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(95,216,230,.28)}
+.switch .txt{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.switch .txt b{display:block;color:var(--ink);font-size:13px;letter-spacing:.01em}
+.switch .txt span{color:var(--muted);font-size:11.5px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:10px;padding:11px 16px;font:inherit;font-size:13.5px;font-weight:700;
+  border:1px solid var(--line);background:#0d2231;color:var(--ink);cursor:pointer;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease;text-align:center;
+}
+.btn:hover{text-decoration:none;border-color:var(--cyan-dim);background:#10293a;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(180deg,#7fe6f0,#4ecbdb);color:#04161d;border-color:transparent}
+.btn-primary:hover{background:linear-gradient(180deg,#96edf5,#5fd8e6);color:#04161d}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink-2);font-size:12px;padding:8px 12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- results ---------- */
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.results-head h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#071520}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;cursor:pointer;letter-spacing:.04em}
+.seg button[aria-pressed="true"]{background:rgba(95,216,230,.16);color:var(--cyan)}
+.seg button + button{border-left:1px solid var(--line)}
+
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mcard{border:1px solid var(--line-soft);border-radius:12px;padding:14px;background:rgba(7,21,32,.55);position:relative;overflow:hidden}
+.mcard.is-best{border-color:var(--cyan-dim);background:linear-gradient(180deg,rgba(95,216,230,.12),rgba(7,21,32,.6))}
+.mcard.is-best::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--cyan)}
+.mcard h3{font-size:12.5px;font-weight:750;letter-spacing:.01em;margin-bottom:2px;padding-right:44px}
+.mcard .vend{font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;min-height:14px}
+.mcard .big{font-size:clamp(20px,2.6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1}
+.mcard .big span{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
+.mcard dl{margin:11px 0 0;display:grid;gap:5px;font-size:11.5px}
+.mcard dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line-soft);padding-top:5px}
+.mcard dt{color:var(--muted)}
+.mcard dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
+.mcard .rate{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.4}
+.mcard .rate a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line)}
+.badge{position:absolute;top:12px;right:12px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#04161d;background:var(--cyan);border-radius:5px;padding:3px 6px}
+
+.bars{margin-top:16px;display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:104px minmax(0,1fr) 84px;align-items:center;gap:10px;font-size:11.5px}
+.bar-name{color:var(--ink-2);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:12px;border-radius:99px;background:#0a1c28;border:1px solid var(--line-soft);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan));width:0;transition:width .45s cubic-bezier(.22,.68,.32,1)}
+.bar-fill.alt{background:linear-gradient(90deg,#2a5871,#5a8aa3)}
+.bar-fill.bad{background:linear-gradient(90deg,#7a5a2a,#c9974a)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+
+.verdict{margin-top:16px;border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:rgba(95,216,230,.07);font-size:13px;color:var(--ink-2);line-height:1.5}
+.verdict b{color:var(--ice)}
+.verdict .lines{display:grid;gap:4px}
+.verdict .delta{color:var(--green);font-weight:750;font-variant-numeric:tabular-nums}
+
+.note{border-left:2px solid var(--amber);padding:2px 0 2px 12px;margin-top:16px;font-size:12px;color:var(--ink-2);line-height:1.55}
+.note b{color:var(--amber);font-weight:700;letter-spacing:.02em}
+.fresh{display:none;margin:0 0 16px;border:1px solid rgba(242,181,68,.45);background:rgba(242,181,68,.1);border-radius:10px;padding:10px 13px;font-size:12.5px;color:#f8d9a0}
+.fresh.on{display:block}
+
+/* break-even results */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px;background:rgba(7,21,32,.55)}
+.tile .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+.tile .v{font-size:clamp(18px,2.3vw,23px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1.15}
+.tile .v.warn{color:var(--amber)}
+.tile .v.good{color:var(--green)}
+.tile .s{font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+table.sens{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums}
+table.sens th,table.sens td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line-soft)}
+table.sens th:first-child,table.sens td:first-child{text-align:left}
+table.sens thead th{color:var(--muted);font-weight:650;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;border-bottom-color:var(--line)}
+table.sens tbody tr.near{background:rgba(95,216,230,.09)}
+table.sens tbody tr.near td{color:var(--ink);font-weight:700}
+table.sens td.dim{color:var(--muted)}
+
+/* ---------- monetisation ---------- */
+.cta-block{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:linear-gradient(180deg,rgba(18,42,59,.5),rgba(11,26,37,.85))}
+.cta-block h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.cta-block p.small{font-size:12px;color:var(--muted);margin:0 0 12px}
+.cta-row{display:flex;gap:9px;flex-wrap:wrap}
+.disclosure{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+.disclosure b{color:var(--ink-2);font-weight:650}
+
+.ad-slot{margin:18px 0;border:1px dashed var(--line);border-radius:10px;min-height:0;display:none;align-items:center;justify-content:center;gap:10px;padding:16px;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ad-slot.is-placeholder{display:flex}
+.ad-slot span.h{color:var(--ink-2);font-weight:700}
+.ad-slot span.d{text-transform:none;letter-spacing:0;font-size:10.5px;color:var(--muted);opacity:.8}
+
+.newsletter{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:
+  radial-gradient(600px 200px at 90% 0%,rgba(95,216,230,.13),transparent 70%),
+  linear-gradient(180deg,rgba(18,42,59,.6),rgba(8,19,28,.9))}
+.newsletter h2{font-size:clamp(17px,2.2vw,21px);font-weight:800;margin-bottom:6px}
+.newsletter p{font-size:13px;color:var(--ink-2);margin-bottom:14px;max-width:56ch}
+.nl-form{display:flex;gap:8px;flex-wrap:wrap}
+.nl-form input{flex:1 1 240px;min-width:0}
+.nl-form .btn{flex:0 0 auto}
+.nl-status{font-size:12px;margin:10px 0 0;color:var(--cyan);min-height:1em}
+.nl-micro{font-size:10.5px;color:var(--muted);margin:8px 0 0}
+
+/* ---------- faq / sources ---------- */
+.section{padding:34px 0 6px}
+.section > h2{font-size:clamp(19px,2.4vw,24px);font-weight:800;margin-bottom:6px}
+.section > p.sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+details.faq{border:1px solid var(--line-soft);border-radius:11px;background:rgba(11,26,37,.6);margin-bottom:8px;overflow:hidden}
+details.faq summary{cursor:pointer;padding:13px 16px;font-size:13.5px;font-weight:650;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--mono);color:var(--cyan);font-size:15px;font-weight:400}
+details.faq[open] summary::after{content:"–"}
+details.faq .a{padding:0 16px 14px;font-size:13px;color:var(--ink-2);line-height:1.62}
+details.faq .a a{text-decoration:underline;text-decoration-color:var(--line)}
+
+.src-list{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:12px;color:var(--ink-2)}
+.src-list li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;border-bottom:1px dashed var(--line-soft);padding-bottom:7px}
+.src-list .lab{color:var(--ink);font-weight:650;min-width:150px}
+.src-list .date{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+
+/* ---------- footer ---------- */
+footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px;background:rgba(6,15,22,.6)}
+.foot-top{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.foot-brand{font-weight:800;letter-spacing:.16em;font-size:12px;text-transform:uppercase}
+.foot-brand span{display:block;font-size:9.5px;letter-spacing:.24em;color:var(--cyan);margin-top:5px;font-weight:700}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
+.foot-links a{color:var(--ink-2)}
+.foot-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:18px;max-width:88ch}
+.foot-note b{color:var(--ink-2)}
+.sig{margin-top:16px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .hero{padding:30px 0 18px}
+  .mcards{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:78px minmax(0,1fr) 74px;font-size:11px}
+  .card-pad{padding:15px}
+  .head-right .pill{display:none}
+  .foot-links{gap:12px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .site-head,.tabs,.cta-block,.ad-slot,.newsletter,footer{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Cold Run AI home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0d2434"/><path d="M9 21.5V10.5l9.2 11V10.5" stroke="#5fd8e6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Cold Run AI<small>Measured. Not marketed.</small></span>
+    </a>
+    <div class="head-right">
+      <span class="pill">Rates checked <b>18 Dec 2026</b></span>
+      <a class="btn btn-ghost" href="#newsletter">Newsletter</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Free tool · Ep. 01 companion</div>
+    <h1>What AI video actually costs</h1>
+    <p class="lede">Every AI video review quotes the demo. Almost none quote the bill. This calculator prices a month of finished video across <strong>Kling 4.5</strong>, <strong>Runway Gen-4.5</strong> and a <strong>reseller API</strong> — with retries, 480p draft passes and reseller markups included, because take one never lands.
+    <br><br>All rates were read from the vendor's own pricing page or release notes on <strong>18 December 2026</strong>. Each rate links to its source.</p>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><span class="k">Kling 4.5 · 480p draft</span><span class="v">$0.014<small> /s</small></span></div>
+      <div class="stat" role="listitem"><span class="k">Kling 4.5 · 1080p</span><span class="v">$0.072<small> /s</small></span></div>
+      <div class="stat" role="listitem"><span class="k">Runway Gen-4.5 · 720p</span><span class="v">$0.12<small> /s</small></span></div>
+      <div class="stat" role="listitem"><span class="k">Longest single take</span><span class="v">45<small> s · Kling 4.5</small></span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Calculators">
+      <button class="tab" id="tab-cost" role="tab" aria-selected="true" aria-controls="panel-cost" tabindex="0"><span class="num">01</span>AI video cost</button>
+      <button class="tab" id="tab-rpm" role="tab" aria-selected="false" aria-controls="panel-rpm" tabindex="-1"><span class="num">02</span>Break-even &amp; RPM</button>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 1 ===================== -->
+  <section class="wrap panel" id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" tabindex="0">
+    <div class="grid" id="calc">
+
+      <div class="card card-pad">
+        <div class="card-head"><h2>Your production</h2><span class="hint">live</span></div>
+
+        <div class="field">
+          <label for="seconds"><span>Length per video</span><span class="val"><output id="secondsOut">30</output> s</span></label>
+          <input type="range" id="seconds" min="5" max="300" step="5" value="30" aria-describedby="secondsHelp">
+          <div class="range-ends"><span>5 s · Short</span><span>300 s · 5 min</span></div>
+          <span class="sub" id="secondsHelp">Kling 4.5 renders up to 45 s in one pass; longer videos are several clips joined.</span>
+        </div>
+
+        <div class="field">
+          <label for="videos"><span>Videos per month</span></label>
+          <input type="number" id="videos" min="1" max="500" step="1" value="10" inputmode="numeric">
+        </div>
+
+        <div class="field">
+          <label for="attempts"><span>Attempts per finished video</span><span class="val"><output id="attemptsOut">4</output>×</span></label>
+          <input type="range" id="attempts" min="1" max="5" step="1" value="4" aria-describedby="attemptsHelp">
+          <div class="range-ends"><span>1 · first take</span><span>5 · heavy retries</span></div>
+          <span class="sub" id="attemptsHelp">Retries included. 3 draft passes + 1 final is the 4× default from Ep. 01.</span>
+        </div>
+
+        <div class="field">
+          <label class="switch" for="draft">
+            <input type="checkbox" id="draft" checked>
+            <span class="track" aria-hidden="true"></span>
+            <span class="txt"><b>480p draft first</b><span>Draft every attempt, finish only the last one. Applies where the vendor publishes a draft rate.</span></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="fx"><span>Exchange rate</span><span class="val">₩<output id="fxOut">1,342.5</output>/USD</span></label>
+          <input type="number" id="fx" min="500" max="3000" step="0.1" value="1342.5" inputmode="decimal">
+          <span class="sub">Mid-market, 17 Dec 2026. Edit to your card's rate — it is usually 1–3% worse.</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy summary</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+        <p class="nl-status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card card-pad">
+        <div class="fresh" id="fresh">Rates here were checked on <b>18 Dec 2026</b> and Kling's figures were advertised as launch pricing through <b>21 Dec 2026</b>. Verify at the source links before you spend.</div>
+
+        <div class="results-head">
+          <h2>Monthly estimate</h2>
+          <div class="seg" role="group" aria-label="Display currency">
+            <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+            <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+          </div>
+        </div>
+
+        <div class="mcards" id="modelCards"></div>
+
+        <div class="bars" id="bars" aria-hidden="true"></div>
+
+        <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+
+        <div class="note" id="draftNote">
+          <b>Draft billing is not a discount.</b> Kling charges $0.014/s for each 480p draft pass and the full $0.072/s to convert to 1080p — the draft fee is not deducted, and drafts must be converted within 14 days. It is a paid rehearsal: still cheaper than three blind 1080p takes.
+        </div>
+
+        <div class="ad-slot" id="ad-results" data-ad="results">
+          <!-- AdSense: paste your responsive <ins class="adsbygoogle"> unit inside this div, then set CONFIG.ads.showPlaceholders = false -->
+          <span class="h">Ad slot</span><span class="d">responsive banner</span>
+        </div>
+
+        <div class="cta-block" id="affiliate-block">
+          <h3>Use the tools priced above</h3>
+          <p class="small">Links below point to the vendor's own page unless an affiliate link is configured.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-aff="kling" href="https://kling.ai/pricing" target="_blank" rel="noopener">Try Kling 4.5 →</a>
+            <a class="btn" data-aff="runway" href="https://runway.com/pricing" target="_blank" rel="noopener">Try Runway →</a>
+            <a class="btn" data-aff="elevenlabs" href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">Voice &amp; music →</a>
+          </div>
+          <p class="disclosure"><b>Affiliate disclosure:</b> some of these links may be affiliate links. If you subscribe through one, Cold Run AI earns a commission at no extra cost to you, and it never changes a number on this page. Runway's $0.12/s buys picture only — the voice is a separate purchase.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter" id="newsletter">
+      <h2>The next measurement, not the next pitch.</h2>
+      <p>One email when an episode or a tool ships. Every number sourced and dated. No "10× your channel" promises, no daily funnel.</p>
+      <form class="nl-form" id="nlForm" novalidate>
+        <label class="skip" for="nlEmail">Email address</label>
+        <input type="email" id="nlEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+      <p class="nl-status" id="nlStatus" role="status" aria-live="polite"></p>
+      <p class="nl-micro">By subscribing you agree to receive email from Cold Run AI. Unsubscribe any time. Nothing on this page is stored in your browser.</p>
+    </div>
+
+    <div class="section">
+      <h2>Questions this tool answers</h2>
+      <p class="sub">Short answers, same sources as the calculator.</p>
+
+      <details class="faq" open>
+        <summary>How much does a 30-second AI video cost?</summary>
+        <div class="a">At launch rates read on 18 December 2026: <b>Kling 4.5 — $2.16</b> for 30 s at 1080p ($0.072/s). <b>Runway Gen-4.5 — $3.60</b> ($0.12/s) for 720p with no audio, so a voice track is a separate purchase. <b>Kling 4.5 via a reseller API — $7.38</b> ($0.246/s). Those are single-take prices; the calculator above adds the retries.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Is the 480p draft on Kling free?</summary>
+        <div class="a">No. The draft is billed at $0.014 per second, and converting it to 1080p bills the full $0.072 per second. The draft fee is not deducted, and the conversion has to happen within 14 days. It is a paid rehearsal — but three drafts plus one finish still costs less than three blind 1080p renders: $3.42 against $6.48 for 30 seconds.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Why is the same Kling model 3.4× more through a reseller?</summary>
+        <div class="a">Kling 4.5 appears on the Runway API price list at 24.6 credits per second — about $0.246/s at 1080p, against Kling's own $0.072/s. You are paying for one API key and consolidated billing, not for a better or faster render. The same list prices its 480p draft at $0.066/s versus Kling's $0.014/s.</div>
+      </details>
+
+      <details class="faq">
+        <summary>How many views does a channel need to break even on tool costs?</summary>
+        <div class="a">Divide monthly tool spend by revenue per view. At a $4 RPM, $60 of subscriptions needs <b>15,000 views a month</b> — roughly 500 a day. RPM moves with niche, audience country and season, so put your own number into the second tab rather than trusting a default.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What happened to Sora in this comparison?</summary>
+        <div class="a">Sora 2 Pro is retired: the app closed on 26 April 2026 and the API on 24 September 2026, with no replacement on that endpoint. Its last published rates were $0.30–$0.70 per second for clips of up to 20 seconds. It is left out because you cannot buy it any more — not because it was expensive.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Are these numbers still current?</summary>
+        <div class="a">Everything here was read from the vendor's own pages on 18 December 2026 and each rate is linked in the footer. Kling's $0.014 / $0.072 rates were advertised as launch pricing through 21 December 2026 (UTC−8). After that, re-check <a href="https://kling.ai/pricing" target="_blank" rel="noopener">kling.ai/pricing</a> and <a href="https://runway.com/pricing" target="_blank" rel="noopener">runway.com/pricing</a> before you commit a budget.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What this calculator does not include</summary>
+        <div class="a">Music licensing, stock footage, human voice actors, editing time, cloud storage and failed renders you abandon mid-run. It prices the generation step, which is the part people forget — not the whole production budget.</div>
+      </details>
+    </div>
+
+    <div class="section">
+      <h2>Sources</h2>
+      <p class="sub">Read directly from the vendor. No aggregator, no screenshot of a tweet.</p>
+      <ul class="src-list">
+        <li><span class="lab">Kling 4.5 release notes</span><a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" target="_blank" rel="noopener">kling.ai/blog/kling45preview-is-now-live…</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">Kling pricing</span><a href="https://kling.ai/pricing" target="_blank" rel="noopener">kling.ai/pricing</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">Runway pricing</span><a href="https://runway.com/pricing" target="_blank" rel="noopener">runway.com/pricing</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">Runway API price list</span><a href="https://docs.dev.runwayml.com/guides/pricing/" target="_blank" rel="noopener">docs.dev.runwayml.com/guides/pricing</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">Sora discontinuation</span><a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" target="_blank" rel="noopener">help.openai.com · Sora</a><span class="date">18 Dec 2026</span></li>
+        <li><span class="lab">Draft conversion window</span><a href="https://www.cined.com/kling-4-5-preview-released-45-second-generations-480p-draft-mode-18-new-dialogue-languages/" target="_blank" rel="noopener">cined.com · Kling 4.5 launch analysis</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">USD/KRW rate</span><a href="https://www.investing.com/currencies/usd-krw" target="_blank" rel="noopener">investing.com/currencies/usd-krw</a><span class="date">17 Dec 2026</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2 ===================== -->
+  <section class="wrap panel" id="panel-rpm" role="tabpanel" aria-labelledby="tab-rpm" tabindex="0" hidden>
+    <div class="grid">
+
+      <div class="card card-pad">
+        <div class="card-head"><h2>Your channel</h2><span class="hint">live</span></div>
+
+        <div class="field">
+          <label for="toolCost"><span>Monthly tool spend</span></label>
+          <input type="number" id="toolCost" min="0" max="100000" step="1" value="60" inputmode="numeric" aria-describedby="toolCostHelp">
+          <span class="sub" id="toolCostHelp">USD. Subscriptions, credits, stock, music — <span id="toolCostKrw">≈ ₩80,550</span> at the rate above.</span>
+        </div>
+
+        <div class="field">
+          <label for="views"><span>Monthly views</span></label>
+          <input type="number" id="views" min="0" max="100000000" step="100" value="20000" inputmode="numeric" aria-describedby="viewsHelp">
+          <span class="sub" id="viewsHelp">Long-form and Shorts combined. Shorts pay from a separate pool, so treat this as an average.</span>
+        </div>
+
+        <div class="field">
+          <label for="rpm"><span>RPM</span><span class="val">$<output id="rpmOut">4.00</output></span></label>
+          <input type="range" id="rpm" min="0.5" max="15" step="0.25" value="4">
+          <div class="range-ends"><span>$0.50</span><span>$15.00</span></div>
+          <span class="sub">Revenue per 1,000 views, after YouTube's cut. Put in your own analytics figure — $4 is a placeholder, not a promise.</span>
+        </div>
+
+        <div class="note" style="margin-top:0">
+          <b>Formula.</b> Ad revenue = views ÷ 1,000 × RPM. Break-even views = monthly spend ÷ (RPM ÷ 1,000). No sponsorships, affiliate income or product sales are counted — this is the pessimistic case.
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="results-head">
+          <h2>Break-even</h2>
+          <div class="seg" role="group" aria-label="Display currency">
+            <button type="button" data-cur2="USD" aria-pressed="true">USD</button>
+            <button type="button" data-cur2="KRW" aria-pressed="false">KRW</button>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile"><span class="k">Monthly ad revenue</span><div class="v" id="beRevenue">$80.00</div><div class="s" id="beRevenueSub">20,000 views × $4.00 RPM</div></div>
+          <div class="tile"><span class="k">Monthly net</span><div class="v good" id="beNet">+$20.00</div><div class="s" id="beNetSub">after tool spend</div></div>
+          <div class="tile"><span class="k">Views to break even</span><div class="v" id="beViews">15,000</div><div class="s" id="beViewsSub">≈ 493 / day</div></div>
+        </div>
+
+        <div class="verdict" id="beVerdict" role="status" aria-live="polite"></div>
+
+        <h3 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:20px 0 2px">Sensitivity — your spend, different RPMs</h3>
+        <table class="sens">
+          <thead><tr><th scope="col">RPM</th><th scope="col">Revenue at your views</th><th scope="col">Views to break even</th></tr></thead>
+          <tbody id="sensBody"></tbody>
+        </table>
+        <p class="disclosure">Rows assume the monthly tool spend entered on the left. Your own RPM sits in the highlighted row.</p>
+
+        <div class="ad-slot" id="ad-rpm" data-ad="rpm">
+          <span class="h">Ad slot</span><span class="d">responsive banner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter" style="margin-top:18px">
+      <h2>Break-even is a floor, not a business.</h2>
+      <p>When we publish the next cost breakdown — voice, music, editing, storage — it goes out here first. Sourced, dated, no hype.</p>
+      <form class="nl-form" id="nlForm2" novalidate>
+        <label class="skip" for="nlEmail2">Email address</label>
+        <input type="email" id="nlEmail2" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+      <p class="nl-status" id="nlStatus2" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">Cold Run AI<span>Measured. Not marketed.</span></div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@ColdRunAI" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://coldrunai.beehiiv.com/" target="_blank" rel="noopener">Newsletter</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+    <p class="foot-note">
+      <b>How this page is built.</b> Every rate sits in one <code>PRICING_DATA</code> object with its source URL and the date it was read, so a price change is a one-line edit rather than a redesign. Nothing is fetched at runtime, nothing is tracked, and no cookie is set by this page — if an ad unit is added later, that is the advertiser's cookie, not ours.
+      <br><br>
+      <b>Limits.</b> These are list prices for generation only. They exclude music licensing, stock footage, human voice talent, editing and storage, and they ignore the renders you abandon halfway. Prices are vendor-controlled and change without notice — the links above are the authority, this page is a convenience. Not financial advice; a calculator cannot tell you whether a channel will work.
+    </p>
+    <div class="sig">Cold Run AI · Video &amp; Stack Cost Calculator · v1.0 · data 2026-12-18</div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:40px">
+    <p class="note"><b>JavaScript is off.</b> The calculator needs it to do arithmetic locally — there is no server behind this page and no data leaves your browser once it is on. The rates and sources are still readable above.</p>
+  </div>
+</noscript>
+
+<script>
+/* =====================================================================
+   Cold Run AI — Video & Stack Cost Calculator
+   Single file, no dependencies, no network calls, no storage.
+
+   BEFORE YOU DEPLOY
+   1. CONFIG.affiliates — paste your affiliate URLs (leave "" to link the
+      vendor's official pricing page instead).
+   2. CONFIG.newsletter.endpoint — paste your Beehiiv subscribe endpoint.
+   3. CONFIG.ads.showPlaceholders — set false once real ad units are in.
+   4. Update the canonical/og:url and og:image in the <head>.
+   5. When a price changes, edit PRICING_DATA and PRICING_DATA.lastChecked.
+   ===================================================================== */
+
+var CONFIG = {
+  brand: "Cold Run AI",
+  domain: "https://develapptest.github.io/cold-run-calculator",
+  affiliates: {
+    kling: "",       /* AFFILIATE_LINK_KLING   — e.g. "https://kling.ai/...?aff=xxxx" */
+    runway: "",      /* AFFILIATE_LINK_RUNWAY */
+    elevenlabs: ""   /* AFFILIATE_LINK_ELEVENLABS */
+  },
+  fallback: {
+    kling: "https://kling.ai/pricing",
+    runway: "https://runway.com/pricing",
+    elevenlabs: "https://elevenlabs.io/pricing"
+  },
+  newsletter: {
+    /* Beehiiv: Settings → Subscribe forms → copy the POST URL, e.g.
+       "https://embeds.beehiiv.com/XXXXXXXX-.../subscribe" */
+    endpoint: ""
+  },
+  ads: { showPlaceholders: true }
+};
+
+/* ---------------------------------------------------------------------
+   PRICING_DATA — the only place a number should ever change.
+   Every rate is USD per second of generated video, read from the
+   vendor's own page on `checked`. Promo dates are as advertised.
+   --------------------------------------------------------------------- */
+var PRICING_DATA = {
+  lastChecked: "2026-12-18",
+  fx: {
+    krwPerUsd: 1342.5,
+    checked: "2026-12-17",
+    source: { label: "investing.com/currencies/usd-krw", url: "https://www.investing.com/currencies/usd-krw" }
+  },
+  models: [
+    {
+      id: "kling",
+      name: "Kling 4.5",
+      vendor: "Kling AI · direct",
+      rates: { draft: 0.014, final: 0.072 },
+      resolution: "1080p final · 480p draft",
+      audio: true,
+      maxTake: 45,
+      promo: { through: "2026-12-21", note: "launch pricing, advertised through 21 Dec 2026 (UTC−8)" },
+      source: { label: "kling.ai/pricing", url: "https://kling.ai/pricing" },
+      source2: { label: "release notes", url: "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access" },
+      checked: "2026-12-18"
+    },
+    {
+      id: "runway",
+      name: "Runway Gen-4.5",
+      vendor: "Runway · direct",
+      rates: { draft: null, final: 0.12 },
+      resolution: "720p · 2–10 s",
+      audio: false,
+      maxTake: 10,
+      promo: null,
+      source: { label: "runway.com/pricing", url: "https://runway.com/pricing" },
+      checked: "2026-12-18"
+    },
+    {
+      id: "reseller",
+      name: "Kling 4.5 via reseller API",
+      vendor: "Runway API price list",
+      rates: { draft: 0.066, final: 0.246 },
+      resolution: "1080p · 24.6 credits/s",
+      audio: true,
+      maxTake: 45,
+      promo: null,
+      source: { label: "docs.dev.runwayml.com/guides/pricing", url: "https://docs.dev.runwayml.com/guides/pricing/" },
+      checked: "2026-12-18"
+    }
+  ],
+  /* Retired, kept for honesty in the footer and the FAQ. Not priced. */
+  retired: [
+    { name: "Sora 2 Pro", rates: "0.30–0.70 /s", shut: "2026-09-24", source: "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" }
+  ]
+};
+
+/* ============================ state ============================ */
+var STATE = {
+  currency: "USD",
+  fx: PRICING_DATA.fx.krwPerUsd,
+  seconds: 30,
+  videos: 10,
+  attempts: 4,
+  draftFirst: true,
+  toolCost: 60,
+  views: 20000,
+  rpm: 4
+};
+
+/* ========================== formatting ========================= */
+function trimNum(v, maxFrac) {
+  var s = Number(v).toFixed(maxFrac);
+  if (s.indexOf(".") >= 0) { s = s.replace(/0+$/, "").replace(/\.$/, ""); }
+  return s;
+}
+/* Grouping done by hand: toLocaleString ignores options where Intl is absent. */
+function thousands(v, frac) {
+  var n = Number(v);
+  if (!isFinite(n)) { return "0"; }
+  var neg = n < 0;
+  var s = Math.abs(n).toFixed(frac == null ? 0 : frac);
+  var parts = s.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (neg ? "-" : "") + parts.join(".");
+}
+/* money — sums, totals. USD 2dp (3dp under $1), KRW whole won. */
+function money(usd, cur, frac) {
+  cur = cur || STATE.currency;
+  if (cur === "KRW") {
+    var won = usd * STATE.fx;
+    var d = (frac != null) ? frac : ((won !== 0 && Math.abs(won) < 100) ? 1 : 0);
+    return "₩" + thousands(won, d);
+  }
+  var f = (frac != null) ? frac : 2;
+  return "$" + thousands(usd, f);
+}
+/* unit — per second / per view, trailing zeros trimmed. */
+function moneyUnit(usd, cur) {
+  cur = cur || STATE.currency;
+  if (cur === "KRW") {
+    var won = usd * STATE.fx;
+    return "₩" + thousands(won, won < 100 ? 1 : 0);
+  }
+  return "$" + trimNum(usd, 4);
+}
+function count(v) {
+  return thousands(v, 0);
+}
+/* The RPM slider is always USD per 1,000 views, whatever the display currency. */
+function rpmLabel(rpm) {
+  return "$" + Number(rpm).toFixed(2) + " RPM";
+}
+function compact(v) {
+  var n = Number(v);
+  if (n >= 1e9) { return trimNum(n / 1e9, 2) + "B"; }
+  if (n >= 1e6) { return trimNum(n / 1e6, 2) + "M"; }
+  if (n >= 1e4) { return trimNum(n / 1e3, 1) + "K"; }
+  return count(n);
+}
+
+/* ========================== the maths ========================= */
+/* Cost per finished second of video, for one model. */
+function perSecondRate(model, attempts, draftFirst) {
+  var a = Math.max(1, Number(attempts) || 1);
+  var r = model.rates;
+  if (draftFirst && r.draft != null && r.final != null) {
+    /* every attempt except the last is a draft pass, the last is finished */
+    return (a - 1) * r.draft + r.final;
+  }
+  return a * r.final;
+}
+
+function videoCost(model, seconds, videos, attempts, draftFirst) {
+  var unit = perSecondRate(model, attempts, draftFirst);
+  var perVideo = unit * seconds;
+  return {
+    id: model.id,
+    unit: unit,
+    perVideo: perVideo,
+    monthly: perVideo * videos,
+    monthlySeconds: seconds * videos,
+    endsAs: (draftFirst && model.rates.draft != null)
+      ? ((attempts - 1) + "× " + model.rates.draft + "/s draft + 1× " + model.rates.final + "/s final")
+      : (attempts + "× " + model.rates.final + "/s")
+  };
+}
+
+function computeAll(seconds, videos, attempts, draftFirst) {
+  return PRICING_DATA.models.map(function (m) {
+    return videoCost(m, seconds, videos, attempts, draftFirst);
+  });
+}
+
+/* Break-even. rpm = revenue per 1,000 views. */
+function breakEven(monthlyCost, rpm) {
+  var r = Number(rpm);
+  if (!(r > 0)) { return { views: null, perDay: null, revenueAtViews: null }; }
+  var views = monthlyCost / (r / 1000);
+  return { views: views, perDay: views / 30.4 };
+}
+
+function adRevenue(views, rpm) {
+  return (Number(views) || 0) / 1000 * (Number(rpm) || 0);
+}
+
+/* ============================ render ========================== */
+var el = {};
+function byId(id) { return document.getElementById(id); }
+
+function setCurrency(cur) {
+  STATE.currency = cur;
+  var btns = document.querySelectorAll("[data-cur]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cur") === cur ? "true" : "false");
+  }
+  var btns2 = document.querySelectorAll("[data-cur2]");
+  for (var j = 0; j < btns2.length; j++) {
+    btns2[j].setAttribute("aria-pressed", btns2[j].getAttribute("data-cur2") === cur ? "true" : "false");
+  }
+  renderCost();
+  renderBreakEven();
+}
+
+function renderCost() {
+  var rows = computeAll(STATE.seconds, STATE.videos, STATE.attempts, STATE.draftFirst);
+  var max = 0, cheapest = rows[0], runway = null;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].monthly > max) { max = rows[i].monthly; }
+    if (rows[i].monthly < cheapest.monthly) { cheapest = rows[i]; }
+    if (rows[i].id === "runway") { runway = rows[i]; }
+  }
+
+  /* cards */
+  var html = "";
+  for (var k = 0; k < rows.length; k++) {
+    var r = rows[k];
+    var m = PRICING_DATA.models[k];
+    var best = (r.id === cheapest.id && rows.length > 1);
+    html +=
+      '<div class="mcard' + (best ? " is-best" : "") + '">' +
+        (best ? '<span class="badge">cheapest</span>' : "") +
+        "<h3>" + m.name + "</h3>" +
+        '<div class="vend">' + m.vendor + "</div>" +
+        '<div class="big">' + money(r.monthly) + "<span>/mo</span></div>" +
+        "<dl>" +
+          "<div><dt>Per video</dt><dd>" + money(r.perVideo) + "</dd></div>" +
+          "<div><dt>Effective /s</dt><dd>" + moneyUnit(r.unit) + "</dd></div>" +
+          "<div><dt>Monthly runtime</dt><dd>" + count(r.monthlySeconds) + " s</dd></div>" +
+        "</dl>" +
+        '<div class="rate">' + m.resolution + (m.audio ? " · audio" : " · silent") +
+          "<br>Rate: " + (m.rates.draft != null ? moneyUnit(m.rates.draft) + "/s draft · " : "") + moneyUnit(m.rates.final) + "/s" +
+          "<br><a href=\"" + m.source.url + "\" target=\"_blank\" rel=\"noopener\">" + m.source.label + "</a> · Last checked " + m.checked +
+        "</div>" +
+      "</div>";
+  }
+  el.modelCards.innerHTML = html;
+
+  /* bars — colour by rank, so the amber bar is always the expensive one */
+  var sorted = rows.slice().sort(function (a, b) { return a.monthly - b.monthly; });
+  var rankOf = {};
+  for (var q = 0; q < sorted.length; q++) { rankOf[sorted[q].id] = q; }
+  var bars = "";
+  for (var b = 0; b < rows.length; b++) {
+    var rr = rows[b];
+    var pct = max > 0 ? Math.max(2, (rr.monthly / max) * 100) : 0;
+    var cls = rankOf[rr.id] === 0 ? "" : (rankOf[rr.id] === rows.length - 1 ? "bad" : "alt");
+    bars +=
+      '<div class="bar-row">' +
+        '<span class="bar-name">' + PRICING_DATA.models[b].name + "</span>" +
+        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<span class="bar-val">' + money(rr.monthly) + "</span>" +
+      "</div>";
+  }
+  el.bars.innerHTML = bars;
+
+  /* verdict */
+  var lines = [];
+  lines.push("Cheapest for this workload: <b>" + PRICING_DATA.models[rows.indexOf(cheapest)].name + "</b> at <b>" + money(cheapest.monthly) + "/month</b> for " + count(STATE.videos) + " " + (STATE.videos === 1 ? "video" : "videos") + " of " + STATE.seconds + " s.");
+  if (runway && runway.id !== cheapest.id && runway.monthly > 0) {
+    var save = runway.monthly - cheapest.monthly;
+    var pctS = (save / runway.monthly) * 100;
+    lines.push("Against Runway Gen-4.5 (" + money(runway.monthly) + "/mo): <span class=\"delta\">" + money(save) + " saved per month (−" + trimNum(pctS, 1) + "%)</span>.");
+  }
+  if (STATE.seconds > 45) {
+    var clips = Math.ceil(STATE.seconds / 45);
+    lines.push("A " + STATE.seconds + " s video needs " + clips + " Kling passes joined, or " + Math.ceil(STATE.seconds / 10) + " on Runway's 10 s limit — more seams, same bill.");
+  }
+  el.verdict.innerHTML = '<div class="lines">' + lines.map(function (l) { return "<div>" + l + "</div>"; }).join("") + "</div>";
+
+  el.draftNote.style.display = STATE.draftFirst ? "block" : "none";
+}
+
+function renderBreakEven() {
+  var revenue = adRevenue(STATE.views, STATE.rpm);
+  var net = revenue - STATE.toolCost;
+  var be = breakEven(STATE.toolCost, STATE.rpm);
+
+  el.beRevenue.textContent = money(revenue);
+  el.beRevenueSub.textContent = count(STATE.views) + " views × " + rpmLabel(STATE.rpm);
+
+  el.beNet.textContent = (net >= 0 ? "+" : "−") + money(Math.abs(net));
+  el.beNet.className = "v " + (net >= 0 ? "good" : "warn");
+  el.beNetSub.textContent = "after " + money(STATE.toolCost) + " of tools";
+
+  if (be.views == null) {
+    el.beViews.textContent = "—";
+    el.beViewsSub.textContent = "set an RPM above 0";
+  } else {
+    el.beViews.textContent = compact(be.views);
+    el.beViewsSub.textContent = "≈ " + count(Math.ceil(be.perDay)) + " views / day · " + count(Math.round(be.views)) + " exactly";
+  }
+
+  var verdict;
+  if (STATE.toolCost === 0) {
+    verdict = "No tool spend entered — every view is profit by this arithmetic, which is why the tool spend line matters more than the RPM line.";
+  } else if (be.views == null) {
+    verdict = "An RPM of 0 cannot break even. Set a rate you have actually seen in your analytics.";
+  } else if (net >= 0) {
+    verdict = "At <b>" + rpmLabel(STATE.rpm) + "</b> your channel covers its tools at about <b>" + count(Math.ceil(be.perDay)) + " views a day</b> — you are running <b>" + count(Math.round(STATE.views - be.views)) + " views</b> above break-even. Sponsorships and affiliate income are not counted here.";
+  } else {
+    verdict = "Short by <b>" + money(Math.abs(net)) + " a month</b>. You need <b>" + count(Math.round(be.views)) + " views</b> (" + count(Math.ceil(be.perDay)) + " a day) to cover " + money(STATE.toolCost) + " of tools at " + rpmLabel(STATE.rpm) + " — or cut the stack by " + money(Math.abs(net)) + ".";
+  }
+  el.beVerdict.innerHTML = verdict;
+
+  /* sensitivity table */
+  var rpms = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+  var near = rpms[0], nd = Infinity;
+  for (var i = 0; i < rpms.length; i++) {
+    var d = Math.abs(rpms[i] - STATE.rpm);
+    if (d < nd) { nd = d; near = rpms[i]; }
+  }
+  var body = "";
+  for (var j = 0; j < rpms.length; j++) {
+    var r = rpms[j];
+    var rev = adRevenue(STATE.views, r);
+    var bev = breakEven(STATE.toolCost, r);
+    body +=
+      '<tr class="' + (r === near ? "near" : "") + '">' +
+        "<td>$" + r.toFixed(2) + "</td>" +
+        "<td>" + money(rev) + "</td>" +
+        '<td class="' + (rev < STATE.toolCost ? "dim" : "") + '">' + (bev.views == null ? "—" : compact(bev.views)) + "</td>" +
+      "</tr>";
+  }
+  el.sensBody.innerHTML = body;
+
+  el.toolCostKrw.textContent = "≈ ₩" + thousands(STATE.toolCost * STATE.fx, 0);
+}
+
+/* ============================ wiring ========================= */
+function bindRange(id, key, out, fmt) {
+  var input = byId(id);
+  if (!input) { return; }
+  var output = byId(out);
+  input.addEventListener("input", function () {
+    STATE[key] = Number(input.value);
+    if (output) { output.textContent = fmt ? fmt(STATE[key]) : STATE[key]; }
+    renderCost();
+  });
+}
+
+function init() {
+  el.modelCards = byId("modelCards");
+  el.bars = byId("bars");
+  el.verdict = byId("verdict");
+  el.draftNote = byId("draftNote");
+  el.beRevenue = byId("beRevenue");
+  el.beRevenueSub = byId("beRevenueSub");
+  el.beNet = byId("beNet");
+  el.beNetSub = byId("beNetSub");
+  el.beViews = byId("beViews");
+  el.beViewsSub = byId("beViewsSub");
+  el.beVerdict = byId("beVerdict");
+  el.sensBody = byId("sensBody");
+  el.toolCostKrw = byId("toolCostKrw");
+  el.fxOut = byId("fxOut");
+  el.copyStatus = byId("copyStatus");
+
+  /* tab 1 inputs */
+  bindRange("seconds", "seconds", "secondsOut");
+  bindRange("attempts", "attempts", "attemptsOut");
+
+  byId("videos").addEventListener("input", function () {
+    var v = Math.max(1, Math.min(500, Number(this.value) || 1));
+    STATE.videos = v;
+    renderCost();
+  });
+
+  byId("draft").addEventListener("change", function () {
+    STATE.draftFirst = this.checked;
+    renderCost();
+  });
+
+  byId("fx").addEventListener("input", function () {
+    var v = Number(this.value);
+    if (v > 0) {
+      STATE.fx = v;
+      el.fxOut.textContent = thousands(v, 1);
+      renderCost();
+      renderBreakEven();
+    }
+  });
+
+  /* tab 2 inputs */
+  byId("toolCost").addEventListener("input", function () {
+    STATE.toolCost = Math.max(0, Number(this.value) || 0);
+    renderBreakEven();
+  });
+  byId("views").addEventListener("input", function () {
+    STATE.views = Math.max(0, Number(this.value) || 0);
+    renderBreakEven();
+  });
+  byId("rpm").addEventListener("input", function () {
+    STATE.rpm = Number(this.value);
+    byId("rpmOut").textContent = Number(this.value).toFixed(2);
+    renderBreakEven();
+  });
+
+  /* currency toggles (both tabs) */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-cur],[data-cur2]") : null;
+    if (!t) { return; }
+    setCurrency(t.getAttribute("data-cur") || t.getAttribute("data-cur2"));
+  });
+
+  /* reset */
+  byId("resetBtn").addEventListener("click", function () {
+    byId("seconds").value = 30; STATE.seconds = 30; byId("secondsOut").textContent = "30";
+    byId("videos").value = 10; STATE.videos = 10;
+    byId("attempts").value = 4; STATE.attempts = 4; byId("attemptsOut").textContent = "4";
+    byId("draft").checked = true; STATE.draftFirst = true;
+    byId("fx").value = PRICING_DATA.fx.krwPerUsd; STATE.fx = PRICING_DATA.fx.krwPerUsd;
+    el.fxOut.textContent = thousands(PRICING_DATA.fx.krwPerUsd, 1);
+    renderCost(); renderBreakEven();
+    el.copyStatus.textContent = "Reset to defaults.";
+  });
+
+  /* copy summary */
+  byId("copyBtn").addEventListener("click", function () {
+    var rows = computeAll(STATE.seconds, STATE.videos, STATE.attempts, STATE.draftFirst);
+    var lines = ["Cold Run AI — AI video cost check (rates as of " + PRICING_DATA.lastChecked + ")"];
+    lines.push(STATE.seconds + " s × " + STATE.videos + " videos/month · " + STATE.attempts + " attempts each" + (STATE.draftFirst ? " · draft-first" : " · no draft"));
+    for (var i = 0; i < rows.length; i++) {
+      lines.push("· " + PRICING_DATA.models[i].name + ": " + money(rows[i].monthly, "USD") + "/mo (" + money(rows[i].perVideo, "USD") + " per video, " + moneyUnit(rows[i].unit, "USD") + "/s effective)");
+    }
+    lines.push("Sources: kling.ai/pricing · runway.com/pricing · docs.dev.runwayml.com/guides/pricing");
+    var text = lines.join("\n");
+    var done = function () { el.copyStatus.textContent = "Copied — paste it in a comment or DM."; };
+    var fail = function () { el.copyStatus.textContent = "Copy blocked by the browser. The numbers are above."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* affiliate links: configured URL wins, official page otherwise */
+  var affs = document.querySelectorAll("[data-aff]");
+  for (var i = 0; i < affs.length; i++) {
+    var key = affs[i].getAttribute("data-aff");
+    var url = (CONFIG.affiliates[key] || "").trim();
+    if (url) {
+      affs[i].href = url;
+      affs[i].setAttribute("rel", "sponsored noopener");
+    } else {
+      affs[i].href = CONFIG.fallback[key] || "#";
+      affs[i].setAttribute("rel", "noopener");
+    }
+  }
+
+  /* ad placeholders */
+  var slots = document.querySelectorAll(".ad-slot");
+  for (var s = 0; s < slots.length; s++) {
+    if (CONFIG.ads.showPlaceholders) { slots[s].classList.add("is-placeholder"); }
+  }
+
+  /* newsletter */
+  function wireNews(formId, statusId) {
+    var form = byId(formId), status = byId(statusId);
+    if (!form) { return; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var value = (input.value || "").trim();
+      if (!value || value.indexOf("@") < 1 || value.indexOf(".") < 0) {
+        status.textContent = "That address looks incomplete — check it and try again.";
+        input.focus();
+        return;
+      }
+      var endpoint = (CONFIG.newsletter.endpoint || "").trim();
+      if (!endpoint) {
+        status.textContent = "Almost there: the newsletter endpoint is not connected yet. (Site owner: set CONFIG.newsletter.endpoint in index.html.)";
+        return;
+      }
+      status.textContent = "Sending…";
+      var body = new FormData();
+      body.append("email", value);
+      fetch(endpoint, { method: "POST", body: body, mode: "cors" })
+        .then(function (res) {
+          if (!res.ok) { throw new Error("HTTP " + res.status); }
+          form.reset();
+          status.textContent = "You're in. One email when something is measured.";
+        })
+        .catch(function () {
+          status.textContent = "The sign-up service did not answer. Try again in a moment.";
+        });
+    });
+  }
+  wireNews("nlForm", "nlStatus");
+  wireNews("nlForm2", "nlStatus2");
+
+  /* tabs */
+  var tabs = [byId("tab-cost"), byId("tab-rpm")];
+  var panels = [byId("panel-cost"), byId("panel-rpm")];
+  function selectTab(idx) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = (i === idx);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    }
+    if (location.hash !== "#rpm" && idx === 1) { history.replaceState(null, "", "#rpm"); }
+    if (idx === 0 && location.hash === "#rpm") { history.replaceState(null, "", location.pathname + location.search); }
+  }
+  for (var t = 0; t < tabs.length; t++) {
+    (function (idx) {
+      tabs[idx].addEventListener("click", function () { selectTab(idx); });
+      tabs[idx].addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          selectTab(next);
+          tabs[next].focus();
+        }
+      });
+    })(t);
+  }
+  if (location.hash === "#rpm") { selectTab(1); }
+
+  /* freshness banner: amber warning once the data is 30+ days old */
+  try {
+    var checked = new Date(PRICING_DATA.lastChecked + "T00:00:00");
+    var days = Math.floor((Date.now() - checked.getTime()) / 86400000);
+    if (days >= 30) { byId("fresh").classList.add("on"); }
+  } catch (e) { /* dates unparseable: no banner */ }
+
+  renderCost();
+  renderBreakEven();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+
+/* exposed for testing / the console */
+window.ColdRunCalc = {
+  CONFIG: CONFIG,
+  PRICING_DATA: PRICING_DATA,
+  STATE: STATE,
+  perSecondRate: perSecondRate,
+  videoCost: videoCost,
+  computeAll: computeAll,
+  breakEven: breakEven,
+  adRevenue: adRevenue,
+  money: money,
+  moneyUnit: moneyUnit
+};
+</script>
+</body>
+</html>
