@@ -1047,6 +1047,7 @@ function money(usd, cur, frac) {
 /* unit — per second / per view, trailing zeros trimmed. */
 function moneyUnit(usd, cur) {
   cur = cur || STATE.currency;
+  if (!usd) { return cur === "KRW" ? "₩0" : "$0"; }
   if (cur === "KRW") {
     var won = usd * STATE.fx;
     return "₩" + thousands(won, won < 100 ? 1 : 0);
@@ -1338,7 +1339,7 @@ function renderVoice() {
     if (rows[j].id === "openai-gpt-realtime-2.1-mini") { rt = rows[j]; }
   }
   var lines = [];
-  lines.push("Cheapest for this workload: <b>" + models[idxC].name + "</b> at <b>" + money(cheapest.monthly) + "/month</b> for " + count(STATE.minutes) + " minutes — $0 of marginal cost on your own hardware. Commercial use of Phonon 4.5M/13M needs a Gradium licence; <b>Phonon 31m</b> (64 MB, Apache 2.0) is the free commercial route.");
+  lines.push("Cheapest for this workload: <b>" + models[idxC].name + "</b> at <b>" + money(cheapest.monthly) + "/month</b> for " + count(STATE.minutes) + " minutes — zero marginal cost on your own hardware. Commercial use of Phonon 4.5M/13M needs a Gradium licence; <b>Phonon 31m</b> (64 MB, Apache 2.0) is the free commercial route.");
   if (v4 && v4.monthly > 0 && cheapest.monthly < v4.monthly) {
     var save = v4.monthly - cheapest.monthly;
     var pctS = (save / v4.monthly) * 100;
