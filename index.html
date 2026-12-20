@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AI Video &amp; Voice Cost Calculator — Kling vs Runway, Phonon vs ElevenLabs | Cold Run AI</title>
+<title>AI Video, Voice &amp; LLM API Cost Calculator — Kling, Phonon, Claude, GPT-6, DeepSeek | Cold Run AI</title>
 <meta name="description" content="Work out what AI video and AI voice actually cost. Kling 4.5, Runway Gen-4.5 and reseller API rates with retries and 480p drafts, plus Gradium Phonon, ElevenLabs v4 and OpenAI TTS per-minute rates — in USD or KRW. Every rate read from the vendor's own page on 18 Dec 2026.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08131c">
@@ -13,7 +13,7 @@
 <!-- OpenGraph / social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cold Run AI">
-<meta property="og:title" content="AI Video &amp; Voice Cost Calculator — Kling vs Runway, Phonon vs ElevenLabs">
+<meta property="og:title" content="AI Video, Voice &amp; LLM API Cost Calculator — Cold Run AI">
 <meta property="og:description" content="30 seconds on Kling 4.5 costs $2.16. On Runway Gen-4.5, $3.60 — and you still need a voice. Price video and voice per month, retries included.">
 <meta property="og:url" content="https://develapptest.github.io/cold-run-calculator/">
 <meta property="og:image" content="https://develapptest.github.io/cold-run-calculator/og-calculator.png">
@@ -432,6 +432,30 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
   .site-head,.tabs,.cta-block,.ad-slot,.newsletter,.watch-row,.ep-bar,footer{display:none!important}
 }
 </style>
+
+<style id="llm-tab-css">
+.btn-watch.is-soon{opacity:.62;cursor:default;border-style:dashed;pointer-events:none}
+.btn-watch.is-soon .play{background:#173140}
+.seg-wide{display:flex;width:100%}
+.seg-wide button{flex:1 1 0;padding:8px 6px}
+.llm-list{display:flex;flex-direction:column;gap:1px}
+.llm-row{display:grid;grid-template-columns:26px minmax(0,1fr) 86px 86px;align-items:center;gap:8px;
+  padding:1px 8px;border-radius:7px;border:1px solid transparent;cursor:pointer;min-height:25px}
+.llm-row:hover,.llm-row:focus-visible{background:rgba(95,216,230,.07);border-color:var(--line)}
+.llm-row.sel{background:rgba(95,216,230,.15);border-color:var(--cyan)}
+.llm-row .rk{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.llm-row .nm{font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.llm-row .nm small{color:var(--muted);font-weight:500;font-size:10.5px;margin-left:6px}
+.llm-row .br{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.llm-row .br i{display:block;height:100%;border-radius:4px;background:var(--cyan)}
+.llm-row .cs{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.llm-row.is-local{background:rgba(95,216,230,.10);border-color:var(--cyan-dim)}
+.llm-row.is-local .cs{color:var(--cyan)}
+.llm-row.is-local .nm{color:var(--cyan)}
+.llm-row.is-hot .cs{color:#ffb347}
+.llm-legend{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+@media (max-width:900px){.llm-row{grid-template-columns:22px minmax(0,1fr) 76px}.llm-row .br{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
@@ -443,7 +467,7 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       <span>Cold Run AI<small>Measured. Not marketed.</small></span>
     </a>
     <div class="head-right">
-      <span class="pill">Rates checked <b>18 Dec 2026</b></span>
+      <span class="pill">Rates checked <b>18–20 Dec 2026</b></span>
       <a class="btn btn-ghost" href="#newsletter">Newsletter</a>
     </div>
   </div>
@@ -451,16 +475,18 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
 
 <main id="top">
   <div class="wrap hero">
-    <div class="eyebrow">Free tool · Ep. 01 + Ep. 02 companion</div>
-    <h1>What AI video and voice actually cost</h1>
+    <div class="eyebrow">Free tool · Ep. 01 + Ep. 02 + Ep. 03 companion</div>
+    <h1>What AI video, voice and agents actually cost</h1>
     <p class="lede">Every AI video review quotes the demo. Almost none quote the bill. This calculator prices a month of finished video across <strong>Kling 4.5</strong>, <strong>Runway Gen-4.5</strong> and a <strong>reseller API</strong> — with retries, 480p draft passes and reseller markups included, because take one never lands.
     <br><br><strong>Tab 03 · Voice &amp; TTS</strong> prices the voice bill from Ep. 02: Gradium Phonon at <strong>$0/min</strong>, ElevenLabs v4 at <strong>8¢/min</strong>, and OpenAI TTS — which shuts down on <strong>6 January 2027</strong>.
-    <br><br>All rates were read from the vendor's own pricing page or release notes on <strong>18 December 2026</strong>. Each rate links to its source.</p>
+    <br><br><strong>Tab 04 · LLM API cost</strong> prices one measured Claude Code day — <strong>$331.22 on Claude Opus 5.5</strong> — on 13 API rate cards, against a used 24 GB RTX 3090 running <strong>chonk.cpp</strong> at <strong>$0 per token</strong>.
+    <br><br>All rates were read from the vendor's own pricing page or release notes on <strong>18 December 2026</strong> (Tab 04: <strong>20 December 2026</strong>). Each rate links to its source.</p>
 
     <div class="watch-row" aria-label="Watch the full tests on YouTube">
       <span class="watch-label">Watch the full tests</span>
       <a class="btn-watch" href="https://youtu.be/2oRb-m5huvE" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.01: Kling vs Runway Full Test</a>
       <a class="btn-watch" href="https://youtu.be/1RpA4i0-nCQ" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>Watch EP.02: 5 TTS APIs Billing Test</a>
+      <span class="btn-watch is-soon" role="note" aria-label="Episode 03 premieres 22 December 2026 at 00:00 KST"><span class="play" aria-hidden="true">▶</span>Watch EP.03: The $331 Day · 12/22 00:00 KST</span>
     </div>
 
     <div class="stats" role="list">
@@ -476,6 +502,7 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       <button class="tab" id="tab-cost" role="tab" aria-selected="true" aria-controls="panel-cost" tabindex="0"><span class="num">01</span>AI video cost</button>
       <button class="tab" id="tab-rpm" role="tab" aria-selected="false" aria-controls="panel-rpm" tabindex="-1"><span class="num">02</span>Break-even<span class="tab-long"> &amp; RPM</span></button>
       <button class="tab" id="tab-tts" role="tab" aria-selected="false" aria-controls="panel-tts" tabindex="-1"><span class="num">03</span>Voice &amp; TTS</button>
+      <button class="tab" id="tab-llm" role="tab" aria-selected="false" aria-controls="panel-llm" tabindex="-1"><span class="num">04</span>LLM API cost</button>
     </div>
   </div>
 
@@ -829,6 +856,143 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       </ul>
     </div>
   </section>
+  <!-- ===================== TAB 4 ===================== -->
+  <section class="wrap panel" id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" tabindex="0" hidden>
+    <div class="ep-bar">
+      <span class="ep-txt"><b>Based on Ep. 03.</b> One measured Claude Code day, priced on 13 API rate cards — and on a used 24 GB GPU at $0 per token.</span>
+      <span class="btn-watch btn-watch-sm is-soon" role="note" aria-label="Episode 03 premieres 22 December 2026 at 00:00 KST"><span class="play" aria-hidden="true">▶</span>Watch EP.03: The $331 Day · 12/22 00:00 KST</span>
+    </div>
+    <div class="grid">
+
+      <div class="card card-pad">
+        <div class="card-head"><h2>Your agent day</h2><span class="hint">live</span></div>
+
+        <div class="field">
+          <span class="lbl"><span>Workload</span></span>
+          <div class="seg seg-wide" role="group" aria-label="Workload preset">
+            <button type="button" id="llmPreset-measured" data-preset="measured" aria-pressed="true">Measured day</button>
+            <button type="button" id="llmPreset-16k" data-preset="16k" aria-pressed="false">16K agent</button>
+          </div>
+          <span class="sub" id="llmPresetNote">One real developer-day of Claude Code on Claude Opus 5.5 — 4 Dec 2026, one workstation, 10 sessions. Counted from the session logs, deduplicated by message and request id.</span>
+        </div>
+
+        <div class="field" id="llmField-measured">
+          <label for="llmReq"><span>Requests per day</span><span class="val"><output id="llmReqOut">3,689</output> req</span></label>
+          <input type="range" id="llmReq" min="500" max="6000" step="1" value="3689">
+          <div class="range-ends"><span>500</span><span>6,000</span></div>
+          <span class="sub">Measured day: 3,689 requests · 7,536 fresh input · 12.17M cache writes · 1.08B cache reads · 2.15M output. Token counts scale linearly with requests.</span>
+        </div>
+
+        <div class="field" id="llmField-16k" hidden>
+          <label for="llmTurns"><span>Turns per day</span><span class="val"><output id="llmTurnsOut">200</output> turns</span></label>
+          <input type="range" id="llmTurns" min="20" max="600" step="10" value="200">
+          <label for="llmCtx"><span>Context per request</span><span class="val"><output id="llmCtxOut">16,384</output> tok</span></label>
+          <input type="range" id="llmCtx" min="4096" max="32768" step="1024" value="16384">
+          <div class="range-ends"><span>4K</span><span>32K · the 24 GB card's ceiling</span></div>
+          <label for="llmOut"><span>Output per request</span><span class="val"><output id="llmOutOut">2,000</output> tok</span></label>
+          <input type="range" id="llmOut" min="500" max="4000" step="100" value="2000">
+          <span class="sub">Steady state, cache warm: 10% of the context is fresh input, 90% is a cache read. No cache write charge.</span>
+        </div>
+
+        <div class="note" id="llmLocalNote" style="margin-top:0">
+          <b>The other side of the ledger.</b> Used RTX 3090 24 GB ≈ ₩1.75M ($1,300) + 64 GB system RAM · chonk.cpp (MIT) · Mistral 5 Nano 95B-A7B open weights · 108.2 tok/s decode and 1,661 tok/s prefill at 4K on the card · 350 W → about ₩116 an hour at the KEPCO tier-2 rate (Dec 2026). <b>$0 per token is not $0</b>: the card, the RAM and the electricity are the price.
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="results-head">
+          <h2>Daily bill — the same tokens</h2>
+          <div class="seg" role="group" aria-label="Display currency">
+            <button type="button" id="llmCurUSD" data-llmcur="USD" aria-pressed="true">USD</button>
+            <button type="button" id="llmCurKRW" data-llmcur="KRW" aria-pressed="false">KRW</button>
+          </div>
+        </div>
+
+        <div class="llm-list" id="llmList" role="list"></div>
+        <p class="llm-legend">Click a row to pin it. Writes: Anthropic 5-minute ↔ OpenAI 30-minute, Anthropic 1-hour ↔ OpenAI 12-hour; DeepSeek and Mistral have no write fee; Gemini 4 is implicit-caching only (writes bill as plain input). GPT-6.2 Sol shown at Short rates (the measured median context, 253K, is under 272K; a request over 272K bills Long rates on every token). Gemini 3.8 Flash excludes cache storage ($0.50/1M tokens per hour).</p>
+
+        <div class="verdict" id="llmVerdict" role="status" aria-live="polite"></div>
+
+        <div class="note" id="llmFinePrint">
+          <b>Three dates in the fine print.</b> <b>1 Jan 2027</b> — Gemini 3.8 Flash doubles: $0.75/$3.75 → $1.50/$7.50 and cache read $0.075 → $0.15. <b>11 Dec 2026</b> — GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro were shut down; the recommended replacement gpt-6.2-sol costs $2/$10 against GPT-5's $1.25/$10 (+60% input). <b>12 Jan 2027</b> — cache writes on Gemini 4 cost 1.25× the base input rate.
+        </div>
+
+        <div class="note" id="llmCaveatNote">
+          <b>What the local row leaves out.</b> The 24 GB card runs 16K–32K of context, not the model's 1M — the measured day (median 253K per request) cannot be replayed on it. Quality runs (LiveCodeBench v6 89.1%, GPQA Diamond 82.3%) were made on a 96 GB RTX PRO 6000 that holds the whole 51.51 GiB bundle; on 24 GB the experts stream from system RAM over PCIe and need 64 GB+ of RAM. Dense models fall back to stock llama.cpp. chonk.cpp was created on 18 Dec 2026.
+        </div>
+
+        <div class="ad-slot" id="ad-llm" data-ad="llm">
+          <span class="h">Ad slot</span><span class="d">responsive banner</span>
+        </div>
+
+        <div class="cta-block" id="llm-links">
+          <h3>Use the models priced above</h3>
+          <p class="small">Links point to each vendor's own pricing page or repository.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API pricing →</a>
+            <a class="btn" href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API pricing →</a>
+            <a class="btn" href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener">DeepSeek pricing →</a>
+            <a class="btn" href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener">chonk.cpp on GitHub →</a>
+          </div>
+          <p class="disclosure"><b>Disclosure:</b> no link in this tab is an affiliate link. Nothing here is a billed quote — every figure is list price × tokens, and your invoice is the authority.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Questions this tab answers</h2>
+      <p class="sub">Short answers, same sources as the calculator. Rates checked 20 December 2026.</p>
+
+      <details class="faq" open>
+        <summary>What does a day of Claude Code on Claude Opus 5.5 actually cost?</summary>
+        <div class="a">On one measured workstation day (4 December 2026, 3,689 requests) the same token mix bills <b>$331.22 at Opus 5.5 list prices</b>: $216.08 of that is cache reads (65%), $43.05 output, $42.15 five-minute cache writes, $29.91 one-hour writes and $0.03 fresh input. Billed as fresh input with no caching, the same tokens would be $4,413.45.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Which model is cheapest for an agent day in December 2026?</summary>
+        <div class="a">On the measured day mix: <b>DeepSeek Flash at off-peak rates, $6.36</b> (peak $12.72), then GPT-6 Luna $13.87, Mistral 5 Nano's API $15.43 and DeepSeek V4 Pro off-peak $36.07. The most expensive card is GPT-6.3 Astra at $677.40 — 106× the cheapest. DeepSeek's off-peak is half price: peak is 01:00–04:00 and 06:00–10:00 UTC on weekdays (10:00–13:00 and 15:00–19:00 KST); weekends are off-peak all day.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Why is the bill so different from the price per million tokens?</summary>
+        <div class="a">An agent re-reads its whole working context on every step. In the measured day the median request carried 253,245 tokens and produced 366 tokens of output; 98.9% of input tokens were cache reads. Cache reads at $0.20/M (Opus 5.5) are cheap per token but they are 98.9% of the tokens. Haiku 5.5 is also priced by prompt length: over 100,000 tokens its input jumps 5× to $0.50, and the measured median request is above that.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Can a used 24 GB GPU really replace this for $0?</summary>
+        <div class="a">It replaces the API bill, not the hardware or the electricity. A used RTX 3090 (24 GB) at about ₩1.75M (~$1,300) with 64 GB of RAM runs Mistral 5 Nano (95B total / 6.7B active) through chonk.cpp at 108.2 tok/s decode and 1,661 tok/s prefill (4K), peaking at 21.88 GiB VRAM with the experts in host RAM. At 450 W and the KEPCO tier-2 rate (≈₩258/kWh all-in) an hour of load is about ₩116. The catch: 16K–32K context on 24 GB, not 1M — the measured day cannot run on it. Break-even against the $331.22 Opus day is under four working days; against DeepSeek Flash off-peak it is 236 days.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What changes on 1 January 2027?</summary>
+        <div class="a">Gemini 3.8 Flash doubles: input $0.75 → $1.50, output $3.75 → $7.50, cached input $0.075 → $0.15, cache storage $0.50 → $1.00 per 1M tokens per hour. On the measured day that moves it from $98.24 to $196.47. Gemini 4 cache writes start costing 1.25× the base input rate on 12 January 2027.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Are these figures a bill?</summary>
+        <div class="a">No. Every figure is list price × token count, using the published standard-tier rates read on 20 December 2026 from Anthropic, OpenAI, DeepSeek, Google and Mistral, and the chonk.cpp repository and model card. Your invoice depends on your own token mix, tiers and discounts. One workstation is not an average.</div>
+      </details>
+    </div>
+
+    <div class="section">
+      <h2>Sources — LLM API cost</h2>
+      <p class="sub">Read directly from the vendor on 20 December 2026. No aggregator, no screenshot of a tweet.</p>
+      <ul class="src-list">
+        <li><span class="lab">Anthropic pricing</span><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">platform.claude.com/docs/en/about-claude/pricing</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">OpenAI pricing</span><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">developers.openai.com/api/docs/pricing</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">OpenAI deprecations</span><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">developers.openai.com/api/docs/deprecations</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">Gemini API pricing</span><a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">aistudio.google.com/docs/pricing</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">DeepSeek pricing</span><a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener">api-docs.deepseek.com/quick_start/pricing</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">Mistral 5 Nano</span><a href="https://mistral.ai/news/mistral-5" target="_blank" rel="noopener">mistral.ai/news/mistral-5</a><span class="date">17 Dec 2026</span></li>
+        <li><span class="lab">chonk.cpp</span><a href="https://github.com/V3sr/chonk.cpp" target="_blank" rel="noopener">github.com/V3sr/chonk.cpp</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">NemoChonk GGUF card</span><a href="https://huggingface.co/V3sr/NemoChonk-Nano-95B-A7B-chonk-GGUF" target="_blank" rel="noopener">huggingface.co/V3sr/NemoChonk-Nano-95B-A7B-chonk-GGUF</a><span class="date">20 Dec 2026</span></li>
+        <li><span class="lab">Measured Claude Code day</span><a href="https://oceantoken.ai/blog/insights/claude-opus-5-5-coding-day-token-cost" target="_blank" rel="noopener">oceantoken.ai · 4 Dec 2026 day, 3,689 requests</a><span class="date">6 Dec 2026</span></li>
+        <li><span class="lab">Used RTX 3090, Korea</span><span>본치마크 · asking ₩1.9M / sold ₩1.75M · PCPrice.Watch eBay ₩2.16M</span><span class="date">19–20 Dec 2026</span></li>
+        <li><span class="lab">KEPCO residential tariff</span><span>₩120.0 / ₩214.6 / ₩307.3 per kWh + ₩9 + ₩5, VAT 10%, fund 2.7% → ≈₩258 all-in (tier 2)</span><span class="date">Dec 2026</span></li>
+        <li><span class="lab">GPT-5 / o3 shutdown</span><a href="https://tecadmin.net/openai-gpt-5-o3-shutdown-december-2026/" target="_blank" rel="noopener">tecadmin.net · 11 Dec 2026</a><span class="date">11 Dec 2026</span></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -846,7 +1010,7 @@ footer{margin-top:44px;border-top:1px solid var(--line-soft);padding:26px 0 40px
       <br><br>
       <b>Limits.</b> These are list prices for generation only. They exclude music licensing, stock footage, human voice talent, editing and storage, and they ignore the renders you abandon halfway. Prices are vendor-controlled and change without notice — the links above are the authority, this page is a convenience. Not financial advice; a calculator cannot tell you whether a channel will work.
     </p>
-    <div class="sig">Cold Run AI · AI Video &amp; Voice Cost Calculator · v1.1 · data 2026-12-18</div>
+    <div class="sig">Cold Run AI · AI Video, Voice &amp; LLM Cost Calculator · v1.2 · data 2026-12-18 (tabs 01–03) · 2026-12-20 (tab 04)</div>
   </div>
 </footer>
 
@@ -1062,6 +1226,38 @@ var PRICING_DATA = {
   }
 };
 
+
+/* ---------------------------------------------------------------------
+   Tab 04 — LLM API cost (Ep. 03). Rates read 20 Dec 2026 from each
+   vendor's own pricing page. USD per 1M tokens; writeA = 5m/30m write
+   tier, writeB = 1h/12h write tier, cacheRead = cache hit.
+   --------------------------------------------------------------------- */
+PRICING_DATA.llm = {
+  lastChecked: "2026-12-20",
+  day: { requests: 3689, sessions: 10, freshIn: 7536, out: 2152504, write5m: 8429733, write1h: 3738743,
+         cacheRead: 1080423529, medianCtx: 253245, medianOut: 366 },
+  local: { id: "local", name: "RTX 3090 24 GB · chonk.cpp", prefill: 1638.5, decode: 108.2, kw: 0.45, kwhWon: 258.2, ram: "64 GB" },
+  models: [
+    { id: "ds-flash-off",   name: "DeepSeek Flash",        tag: "off-peak · V4.1",  input: 0.15,  output: 0.60, writeA: 0.15,  writeB: 0.15,  cacheRead: 0.003,  note: "cache hit $0.003", source: { label: "api-docs.deepseek.com", url: "https://api-docs.deepseek.com/quick_start/pricing/" }, checked: "2026-12-20" },
+    { id: "ds-flash-peak",  name: "DeepSeek Flash",        tag: "peak · V4.1",      input: 0.30,  output: 1.20, writeA: 0.30,  writeB: 0.30,  cacheRead: 0.006,  note: "cache hit $0.006", source: { label: "api-docs.deepseek.com", url: "https://api-docs.deepseek.com/quick_start/pricing/" }, checked: "2026-12-20" },
+    { id: "gpt6-luna",      name: "GPT-6 Luna",            tag: "Short ≤272K",      input: 0.10,  output: 0.50, writeA: 0.125, writeB: 0.25,  cacheRead: 0.01,   note: "cached $0.01", source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" }, checked: "2026-12-20" },
+    { id: "mistral-nano-api", name: "Mistral 5 Nano",      tag: "Mistral API",      input: 0.105, output: 0.30, writeA: 0.105, writeB: 0.105, cacheRead: 0.0125, note: "cached $0.0125", source: { label: "mistral.ai/news/mistral-5", url: "https://mistral.ai/news/mistral-5" }, checked: "2026-12-20" },
+    { id: "ds-v4pro-off",   name: "DeepSeek V4 Pro",       tag: "off-peak",         input: 0.66,  output: 1.98, writeA: 0.66,  writeB: 0.66,  cacheRead: 0.022,  note: "cache hit $0.022", source: { label: "api-docs.deepseek.com", url: "https://api-docs.deepseek.com/quick_start/pricing/" }, checked: "2026-12-20" },
+    { id: "claude-haiku-5-5", name: "Claude Haiku 5.5",    tag: ">100K prompt tier", input: 0.50, output: 2.50, writeA: 0.625, writeB: 1.00,  cacheRead: 0.05,   note: "over 100K tokens: 5× tier", source: { label: "platform.claude.com/docs/en/about-claude/pricing", url: "https://platform.claude.com/docs/en/about-claude/pricing" }, checked: "2026-12-20" },
+    { id: "ds-v4pro-peak",  name: "DeepSeek V4 Pro",       tag: "peak",             input: 1.32,  output: 3.96, writeA: 1.32,  writeB: 1.32,  cacheRead: 0.044,  note: "cache hit $0.044", source: { label: "api-docs.deepseek.com", url: "https://api-docs.deepseek.com/quick_start/pricing/" }, checked: "2026-12-20" },
+    { id: "gpt61-terra",    name: "GPT-6.1 Terra",         tag: "Short ≤272K",      input: 1.00,  output: 5.00, writeA: 1.25,  writeB: 2.50,  cacheRead: 0.05,   note: "cached $0.05", source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" }, checked: "2026-12-20" },
+    { id: "gemini-38-now",  name: "Gemini 3.8 Flash",      tag: "through 31 Dec 26", input: 0.75, output: 3.75, writeA: 0.75,  writeB: 0.75,  cacheRead: 0.075,  note: "cached $0.075 · storage excl.", source: { label: "aistudio.google.com/docs/pricing", url: "https://aistudio.google.com/docs/pricing" }, checked: "2026-12-20" },
+    { id: "gemini-4-helium", name: "Gemini 4 Helium",      tag: "implicit cache only", input: 1.50, output: 7.50, writeA: 1.50, writeB: 1.50, cacheRead: 0.075,  note: "cached $0.075", source: { label: "aistudio.google.com/docs/pricing", url: "https://aistudio.google.com/docs/pricing" }, checked: "2026-12-20" },
+    { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5",  tag: "5m ×1.25 · 1h ×2", input: 2.00,  output: 10.00, writeA: 2.50, writeB: 4.00,  cacheRead: 0.10,   note: "cache hit $0.10", source: { label: "platform.claude.com/docs/en/about-claude/pricing", url: "https://platform.claude.com/docs/en/about-claude/pricing" }, checked: "2026-12-20" },
+    { id: "gpt62-sol",      name: "GPT-6.2 Sol",           tag: "Short ≤272K",      input: 2.00,  output: 10.00, writeA: 2.50, writeB: 5.00,  cacheRead: 0.10,   note: "cached $0.10 · Long >272K: $4/$15", source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" }, checked: "2026-12-20" },
+    { id: "gemini-38-jan1", name: "Gemini 3.8 Flash",      tag: "from 1 Jan 2027",  input: 1.50,  output: 7.50, writeA: 1.50,  writeB: 1.50,  cacheRead: 0.15,   note: "the 1 Jan 2027 price · storage excl.", source: { label: "aistudio.google.com/docs/pricing", url: "https://aistudio.google.com/docs/pricing" }, checked: "2026-12-20" },
+    { id: "gemini-4-neon",  name: "Gemini 4 Neon",         tag: "implicit cache only", input: 3.00, output: 15.00, writeA: 3.00, writeB: 3.00, cacheRead: 0.15,   note: "cached $0.15", source: { label: "aistudio.google.com/docs/pricing", url: "https://aistudio.google.com/docs/pricing" }, checked: "2026-12-20" },
+    { id: "gemini-4-carbon", name: "Gemini 4 Carbon",      tag: "implicit cache only", input: 4.00, output: 20.00, writeA: 4.00, writeB: 4.00, cacheRead: 0.20,   note: "cached $0.20", source: { label: "aistudio.google.com/docs/pricing", url: "https://aistudio.google.com/docs/pricing" }, checked: "2026-12-20" },
+    { id: "claude-opus-5-5", name: "Claude Opus 5.5",      tag: "the measured day's model", input: 4.00, output: 20.00, writeA: 5.00, writeB: 8.00, cacheRead: 0.20, note: "5m $5 · 1h $8 · hit $0.20", source: { label: "platform.claude.com/docs/en/about-claude/pricing", url: "https://platform.claude.com/docs/en/about-claude/pricing" }, checked: "2026-12-20" },
+    { id: "gpt63-astra",    name: "GPT-6.3 Astra",         tag: "Short ≤272K",      input: 8.00,  output: 40.00, writeA: 10.00, writeB: 20.00, cacheRead: 0.40,   note: "cached $0.40 · Long >272K: $16/$60", source: { label: "developers.openai.com/api/docs/pricing", url: "https://developers.openai.com/api/docs/pricing" }, checked: "2026-12-20" }
+  ]
+};
+
 /* ============================ state ============================ */
 var STATE = {
   currency: "USD",
@@ -1073,7 +1269,13 @@ var STATE = {
   toolCost: 60,
   views: 20000,
   rpm: 4,
-  minutes: 60
+  minutes: 60,
+  llmPreset: "measured",
+  llmReq: 3689,
+  llmTurns: 200,
+  llmCtx: 16384,
+  llmOut: 2000,
+  llmSel: "claude-opus-5-5"
 };
 
 /* ========================== formatting ========================= */
@@ -1201,6 +1403,7 @@ function setCurrency(cur) {
   renderCost();
   renderBreakEven();
   renderVoice();
+  if (el.llmList) { renderLlm(); }
 }
 
 function renderCost() {
@@ -1413,6 +1616,164 @@ function renderVoice() {
   el.ttsFxNote.textContent = "₩" + thousands(STATE.fx, 1) + "/USD";
 }
 
+
+/* ========================== tab 04 · LLM API cost ========================= */
+function llmDayBill(m) {
+  var D = PRICING_DATA.llm.day;
+  if (STATE.llmPreset === "measured") {
+    var k = STATE.llmReq / D.requests;
+    return (D.freshIn * m.input + D.write5m * m.writeA + D.write1h * m.writeB + D.cacheRead * m.cacheRead + D.out * m.output) / 1e6 * k;
+  }
+  var C = STATE.llmCtx, O = STATE.llmOut, N = STATE.llmTurns;
+  var fresh = 0.1 * C * N, read = 0.9 * C * N, out = O * N;
+  return (fresh * m.input + read * m.cacheRead + out * m.output) / 1e6;
+}
+
+function llmLocalDay() {
+  var L = PRICING_DATA.llm.local;
+  if (STATE.llmPreset === "measured") {
+    return { usd: 0, krw: 0, hours: null, runnable: false };
+  }
+  var sec = STATE.llmTurns * (STATE.llmCtx / L.prefill + STATE.llmOut / L.decode);
+  var h = sec / 3600;
+  var won = h * L.kw * L.kwhWon;
+  return { usd: won / STATE.fx, krw: won, hours: h, runnable: true };
+}
+
+function computeLlm() {
+  var ms = PRICING_DATA.llm.models;
+  var rows = [], day = {};
+  for (var i = 0; i < ms.length; i++) {
+    var v = llmDayBill(ms[i]);
+    day[ms[i].id] = v;
+    rows.push({ id: ms[i].id, m: ms[i], usd: v });
+  }
+  rows.sort(function (a, b) { return a.usd - b.usd; });
+  return { rows: rows, day: day, local: llmLocalDay(), cheapest: rows[0], priciest: rows[rows.length - 1] };
+}
+
+function renderLlm() {
+  if (!el.llmList) { return; }
+  var r = computeLlm();
+  var L = PRICING_DATA.llm.local;
+  var max = r.priciest.usd || 1;
+  var html = "";
+  html +=
+    '<div class="llm-row is-local' + (STATE.llmSel === "local" ? " sel" : "") + '" id="llmRow-local" data-id="local" role="listitem" tabindex="0">' +
+      '<span class="rk">00</span>' +
+      '<span class="nm">' + L.name + '<small>' + (r.local.runnable ? "open weights · 108.2 tok/s · " + L.ram + " RAM" : "cannot replay this day · 16K–32K context on 24 GB") + '</small></span>' +
+      '<span class="br"><i style="width:2%"></i></span>' +
+      '<span class="cs" id="llmCost-local">' + money(0, STATE.currency, 2) + '</span>' +
+    '</div>';
+  for (var i = 0; i < r.rows.length; i++) {
+    var q = r.rows[i];
+    var pct = Math.max(2, (q.usd / max) * 100);
+    var cls = "llm-row" + (STATE.llmSel === q.id ? " sel" : "") + (i === r.rows.length - 1 ? " is-hot" : "");
+    html +=
+      '<div class="' + cls + '" id="llmRow-' + q.id + '" data-id="' + q.id + '" role="listitem" tabindex="0">' +
+        '<span class="rk">' + (i + 1 < 10 ? "0" : "") + (i + 1) + '</span>' +
+        '<span class="nm">' + q.m.name + '<small>' + q.m.tag + '</small></span>' +
+        '<span class="br"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
+        '<span class="cs" id="llmCost-' + q.id + '">' + money(q.usd, STATE.currency, 2) + '</span>' +
+      '</div>';
+  }
+  el.llmList.innerHTML = html;
+
+  var lines = [];
+  var ratio = r.priciest.usd / Math.max(0.0001, r.cheapest.usd);
+  if (STATE.llmPreset === "measured") {
+    lines.push("The measured day (" + count(STATE.llmReq) + " requests): cheapest cloud <b>" + r.cheapest.m.name + " · " + r.cheapest.m.tag + "</b> at <b>" + money(r.cheapest.usd) + "</b>; priciest <b>" + r.priciest.m.name + "</b> at <b>" + money(r.priciest.usd) + "</b> — <b>" + trimNum(ratio, 1) + "×</b> for the same tokens.");
+    lines.push("Local RTX 3090 · chonk.cpp: <b>$0.00 API bill</b> — but the measured day carries a median context of 253,245 tokens; the 24 GB card runs 16K–32K. It cannot replay this day.");
+  } else {
+    var opus = r.day["claude-opus-5-5"], astra = r.day["gpt63-astra"];
+    lines.push(count(STATE.llmTurns) + " turns × " + count(STATE.llmCtx) + " context × " + count(STATE.llmOut) + " output (cache warm): cheapest cloud <b>" + r.cheapest.m.name + " · " + r.cheapest.m.tag + "</b> at <b>" + money(r.cheapest.usd) + "</b>; Claude Opus 5.5 " + money(opus) + "; GPT-6.3 Astra " + money(astra) + ".");
+    lines.push("Local RTX 3090: <b>$0.00</b> + <b>₩" + thousands(r.local.krw, 0) + "</b> of electricity (" + trimNum(r.local.hours, 2) + " h at 450 W, KEPCO tier 2) — 16K fits the card's window.");
+  }
+  if (STATE.llmSel && STATE.llmSel !== "local") {
+    var sel = null;
+    for (var j = 0; j < r.rows.length; j++) { if (r.rows[j].id === STATE.llmSel) { sel = r.rows[j]; } }
+    if (sel) {
+      lines.push("Pinned: <b>" + sel.m.name + " · " + sel.m.tag + "</b> — <b>" + money(sel.usd) + "</b> a day (" + slip(sel.usd, r.cheapest.usd) + "). " + sel.m.note + " · " + sel.m.source.label + " · checked " + sel.m.checked + ".");
+    }
+  } else if (STATE.llmSel === "local") {
+    lines.push("Pinned: <b>RTX 3090 24 GB · chonk.cpp</b> — $0 per token. Hardware ≈ ₩1.75M used (~$1,300) + 64 GB RAM; 450 W → about ₩116 an hour. Break-even against the $331.22 Opus day: under 4 working days; against DeepSeek Flash off-peak: 236 days.");
+  }
+  el.llmVerdict.innerHTML = '<div class="lines">' + lines.map(function (l) { return "<div>" + l + "</div>"; }).join("") + "</div>";
+}
+
+function slip(usd, cheap) {
+  var d = usd - cheap;
+  if (d <= 0) { return "the cheapest card"; }
+  return money(d) + " more than the cheapest card, " + trimNum(usd / Math.max(0.0001, cheap), 1) + "×";
+}
+
+function initLlm() {
+  el.llmList = byId("llmList");
+  el.llmVerdict = byId("llmVerdict");
+  if (!el.llmList) { return; }
+  var presets = [byId("llmPreset-measured"), byId("llmPreset-16k")];
+  function setPreset(p) {
+    STATE.llmPreset = p;
+    for (var i = 0; i < presets.length; i++) {
+      var on = presets[i].getAttribute("data-preset") === p;
+      presets[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    byId("llmField-measured").hidden = (p !== "measured");
+    byId("llmField-16k").hidden = (p !== "16k");
+    byId("llmPresetNote").textContent = p === "measured"
+      ? "One real developer-day of Claude Code on Claude Opus 5.5 — 4 Dec 2026, one workstation, 10 sessions. Counted from the session logs, deduplicated by message and request id."
+      : "A different agent day: a few hundred short turns, cache warm. 10% of the context is fresh input, 90% is read from cache.";
+    renderLlm();
+  }
+  presets[0].addEventListener("click", function () { setPreset("measured"); });
+  presets[1].addEventListener("click", function () { setPreset("16k"); });
+
+  byId("llmReq").addEventListener("input", function () {
+    STATE.llmReq = Number(this.value);
+    byId("llmReqOut").textContent = count(STATE.llmReq);
+    renderLlm();
+  });
+  byId("llmTurns").addEventListener("input", function () {
+    STATE.llmTurns = Number(this.value);
+    byId("llmTurnsOut").textContent = count(STATE.llmTurns);
+    renderLlm();
+  });
+  byId("llmCtx").addEventListener("input", function () {
+    STATE.llmCtx = Number(this.value);
+    byId("llmCtxOut").textContent = count(STATE.llmCtx);
+    renderLlm();
+  });
+  byId("llmOut").addEventListener("input", function () {
+    STATE.llmOut = Number(this.value);
+    byId("llmOutOut").textContent = count(STATE.llmOut);
+    renderLlm();
+  });
+  byId("llmCurUSD").addEventListener("click", function () { setLlmCur("USD"); });
+  byId("llmCurKRW").addEventListener("click", function () { setLlmCur("KRW"); });
+  function setLlmCur(c) {
+    STATE.currency = c;
+    byId("llmCurUSD").setAttribute("aria-pressed", c === "USD" ? "true" : "false");
+    byId("llmCurKRW").setAttribute("aria-pressed", c === "KRW" ? "true" : "false");
+    renderLlm();
+    if (typeof renderCost === "function") { renderCost(); renderBreakEven(); renderVoice(); }
+  }
+  el.llmList.addEventListener("click", function (e) {
+    var row = e.target.closest ? e.target.closest(".llm-row") : null;
+    if (!row) { return; }
+    STATE.llmSel = row.getAttribute("data-id");
+    renderLlm();
+  });
+  el.llmList.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") { return; }
+    var row = e.target.closest ? e.target.closest(".llm-row") : null;
+    if (!row) { return; }
+    e.preventDefault();
+    STATE.llmSel = row.getAttribute("data-id");
+    renderLlm();
+  });
+  setPreset(STATE.llmPreset);
+}
+
 /* ============================ wiring ========================= */
 function bindRange(id, key, out, fmt) {
   var input = byId(id);
@@ -1469,6 +1830,7 @@ function init() {
       renderCost();
       renderBreakEven();
       renderVoice();
+      if (el.llmList) { renderLlm(); }
     }
   });
 
@@ -1600,9 +1962,9 @@ function init() {
   wireNews("nlForm2", "nlStatus2");
 
   /* tabs */
-  var tabs = [byId("tab-cost"), byId("tab-rpm"), byId("tab-tts")];
-  var panels = [byId("panel-cost"), byId("panel-rpm"), byId("panel-tts")];
-  var tabHashes = ["", "#rpm", "#voice"];
+  var tabs = [byId("tab-cost"), byId("tab-rpm"), byId("tab-tts"), byId("tab-llm")];
+  var panels = [byId("panel-cost"), byId("panel-rpm"), byId("panel-tts"), byId("panel-llm")];
+  var tabHashes = ["", "#rpm", "#voice", "#llm"];
   function selectTab(idx) {
     for (var i = 0; i < tabs.length; i++) {
       var on = (i === idx);
@@ -1611,7 +1973,7 @@ function init() {
       panels[i].hidden = !on;
     }
     if (idx > 0 && location.hash !== tabHashes[idx]) { history.replaceState(null, "", tabHashes[idx]); }
-    if (idx === 0 && (location.hash === "#rpm" || location.hash === "#voice")) { history.replaceState(null, "", location.pathname + location.search); }
+    if (idx === 0 && (location.hash === "#rpm" || location.hash === "#voice" || location.hash === "#llm")) { history.replaceState(null, "", location.pathname + location.search); }
   }
   for (var t = 0; t < tabs.length; t++) {
     (function (idx) {
@@ -1628,6 +1990,7 @@ function init() {
   }
   if (location.hash === "#rpm") { selectTab(1); }
   else if (location.hash === "#voice") { selectTab(2); }
+  else if (location.hash === "#llm") { selectTab(3); }
 
   /* freshness banner: amber warning once the data is 30+ days old */
   try {
@@ -1639,6 +2002,7 @@ function init() {
   renderCost();
   renderBreakEven();
   renderVoice();
+  initLlm();
 }
 
 if (document.readyState === "loading") {
@@ -1658,8 +2022,27 @@ window.ColdRunCalc = {
   breakEven: breakEven,
   adRevenue: adRevenue,
   computeVoice: computeVoice,
+  computeLlm: computeLlm,
+  renderLlm: renderLlm,
   money: money,
   moneyUnit: moneyUnit
+};
+
+/* exposed for the EP.03 click-through capture and QA */
+window.__llm = {
+  state: function () {
+    var r = computeLlm();
+    var day = {};
+    for (var k in r.day) { day[k] = Math.round(r.day[k] * 100) / 100; }
+    return { selected: STATE.llmSel, preset: STATE.llmPreset, cur: STATE.currency,
+             requests: STATE.llmReq, turns: STATE.llmTurns, ctx: STATE.llmCtx, out: STATE.llmOut,
+             fx: STATE.fx, day: day,
+             local: { usd: Math.round(r.local.usd * 100) / 100, krw: Math.round(r.local.krw), hours: r.local.hours ? Math.round(r.local.hours * 100) / 100 : null, runnable: r.local.runnable },
+             cheapest: { id: r.cheapest.id, usd: Math.round(r.cheapest.usd * 100) / 100 },
+             priciest: { id: r.priciest.id, usd: Math.round(r.priciest.usd * 100) / 100 } };
+  },
+  select: function (id) { STATE.llmSel = id; renderLlm(); },
+  preset: function (p) { var b = byId(p === "16k" ? "llmPreset-16k" : "llmPreset-measured"); if (b) { b.click(); } }
 };
 </script>
 </body>
